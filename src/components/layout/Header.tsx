@@ -19,14 +19,13 @@ export default function Header({ t, locale, home = true }: { t: Dictionary; loca
   const [active, setActive] = useState<string>("");
 
   // เมนูหลัก — เพิ่ม/ลบ/สลับลำดับได้ที่นี่
-  // home=false (เช่นหน้า /team) → ลิงก์ต้องกลับไปหน้าแรกก่อน เช่น /th#about
+  // home=false (หน้าย่อย) → ลิงก์ต้องกลับไปหน้าแรกก่อน เช่น /th#about
   const base = home ? "" : `/${locale}`;
   const links = [
     { id: sectionIds.about, label: t.nav.about, href: `${base}#${sectionIds.about}` },
     { id: sectionIds.services, label: t.nav.services, href: `${base}#${sectionIds.services}` },
     { id: sectionIds.products, label: t.nav.productsNav, href: `${base}#${sectionIds.products}` },
     { id: sectionIds.projects, label: t.nav.projects, href: `${base}#${sectionIds.projects}` },
-    { id: "team", label: t.nav.team, href: `/${locale}/team` },
     { id: sectionIds.profile, label: t.nav.profile, href: `${base}#${sectionIds.profile}` },
     { id: sectionIds.contact, label: t.nav.contact, href: `${base}#${sectionIds.contact}` },
   ];
@@ -78,17 +77,18 @@ export default function Header({ t, locale, home = true }: { t: Dictionary; loca
       >
         <Logo href={`/${locale}`} />
 
-        <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
-            {links.slice(0, 6).map((l) => {
-              const isActive = active === l.id || (!home && l.id === "team");
+        {/* แสดงเมนูเต็มตั้งแต่จอ 1024px (MacBook / โน้ตบุ๊ก) — จอเล็กกว่านั้นใช้ปุ่มเมนู */}
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-0 xl:gap-1">
+            {links.filter((l) => l.id !== sectionIds.contact).map((l) => {
+              const isActive = active === l.id;
               return (
                 <li key={l.id}>
                   <a
                     href={l.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9rem] font-medium xl:px-3 transition-colors
-                      after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300
+                    className={`relative whitespace-nowrap rounded-md px-2 py-2 text-[0.85rem] font-medium xl:px-3 xl:text-[0.9rem] transition-colors
+                      after:absolute after:inset-x-2 xl:after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-accent after:transition-transform after:duration-300
                       ${isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"}
                       ${
                         transparent
@@ -104,7 +104,7 @@ export default function Header({ t, locale, home = true }: { t: Dictionary; loca
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LanguageSwitcher locale={locale} label={t.nav.language} />
           <ThemeToggle labelLight={t.nav.themeLight} labelDark={t.nav.themeDark} />
           <a
@@ -119,7 +119,7 @@ export default function Header({ t, locale, home = true }: { t: Dictionary; loca
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.close : t.nav.menu}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-md xl:hidden ${
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-md lg:hidden ${
               transparent ? "text-white hover:bg-white/10" : "text-navy hover:bg-sky-soft dark:text-white dark:hover:bg-white/10"
             }`}
           >
@@ -129,7 +129,7 @@ export default function Header({ t, locale, home = true }: { t: Dictionary; loca
       </div>
 
       {/* เมนูมือถือ */}
-      <div id="mobile-menu" hidden={!open} className="border-t border-slate-200 bg-white xl:hidden dark:border-white/10 dark:bg-navy-900">
+      <div id="mobile-menu" hidden={!open} className="border-t border-slate-200 bg-white lg:hidden dark:border-white/10 dark:bg-navy-900">
         <nav aria-label="Mobile" className="container max-h-[calc(100dvh-4.5rem)] overflow-y-auto py-4">
           <ul className="flex flex-col">
             {links.map((l, i) => (

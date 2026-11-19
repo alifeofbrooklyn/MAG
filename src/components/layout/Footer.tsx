@@ -12,7 +12,6 @@ export default function Footer({ t, locale, home = true }: { t: Dictionary; loca
     { href: `${b}#${sectionIds.services}`, label: t.nav.services },
     { href: `${b}#${sectionIds.products}`, label: t.nav.productsNav },
     { href: `${b}#${sectionIds.projects}`, label: t.nav.projects },
-    { href: `/${locale}/team`, label: t.nav.team },
     { href: `${b}#${sectionIds.profile}`, label: t.nav.profile },
     { href: `${b}#${sectionIds.quality}`, label: t.nav.quality },
     { href: `${b}#${sectionIds.contact}`, label: t.nav.contact },

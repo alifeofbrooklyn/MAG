@@ -78,20 +78,20 @@ export default function IntroLoader({ tagline }: { tagline: string }) {
         <div className="intro-logo">
           {Array.from({ length: LAYERS }, (_, k) => LAYERS - 1 - k).map((i) => (
             // ชั้นหลังวาดก่อน ชั้นหน้า (i=0) วาดทีหลังสุด
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            // ใช้ SVG <image filter> (ไม่ใช่ CSS filter:url บน <img>) เพื่อให้ละลายได้บน Safari ของ Mac ด้วย
+            <svg
               key={i}
-              src="/images/logo-white.png"
-              alt=""
-              width={699}
-              height={402}
+              viewBox="0 0 699 402"
               className="intro-layer"
               style={{
                 transform: `translateZ(${-i * 2.2}px)`,
-                filter: i === 0 ? "url(#mag-melt)" : `url(#mag-melt) brightness(${0.55 - i * 0.05})`,
+                filter: i === 0 ? undefined : `brightness(${0.55 - i * 0.05})`,
                 opacity: i === 0 ? 1 : 0.9,
+                overflow: "visible",
               }}
-            />
+            >
+              <image href="/images/logo-white.png" width="699" height="402" filter="url(#mag-melt)" />
+            </svg>
           ))}
           <span className="intro-sheen" />
         </div>
