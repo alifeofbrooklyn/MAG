@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
-import type { Dictionary } from "@/i18n";
-import { sectionIds } from "@/data/site";
+import type { Dictionary, Locale } from "@/i18n";
+import { pageHref, sectionIds } from "@/data/site";
+import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import Magnetic from "@/components/motion/Magnetic";
 
 /** 9. Call-to-Action — พื้นหลังน้ำเงินเข้ม */
-export default function CtaBanner({ t }: { t: Dictionary }) {
+export default function CtaBanner({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-navy py-20 sm:py-24 dark:bg-navy-700">
       {/* เส้นตกแต่งแนวสถาปัตยกรรม */}
@@ -27,10 +28,10 @@ export default function CtaBanner({ t }: { t: Dictionary }) {
           <p className="mt-4 text-lg text-slate-300">{t.cta.text}</p>
         </div>
         <Magnetic className="reveal-right shrink-0">
-        <a href={`#${sectionIds.contact}`} className={buttonClass("white", "lg", "group shine")}>
+        <Link href={pageHref(locale, "contact")} className={buttonClass("white", "lg", "group shine")}>
           {t.cta.button}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-        </a>
+        </Link>
         </Magnetic>
       </div>
     </section>

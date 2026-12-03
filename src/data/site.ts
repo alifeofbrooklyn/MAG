@@ -13,7 +13,7 @@ export const site = {
   mapLink: "https://maps.app.goo.gl/tq4h1m8zd8Ruiocg9",
   // ใช้พิกัดตรง ๆ (q=lat,lng) เพื่อให้ปุ่ม "เปิดใน Maps" ในกรอบแผนที่ไปที่จุดเดียวกับ mapLink
   // t=k = ภาพดาวเทียม, z = ระดับซูม, hl = ภาษา
-  mapEmbed: "https://maps.google.com/maps?q=13.7996719,100.5097453&t=k&z=17&hl=th&output=embed",
+  mapEmbed: "https://maps.google.com/maps?q=13.7996719,100.5097453&t=k&z=17&hl=en&output=embed",
   geo: { lat: 13.7996719, lng: 100.5097453 },
   logo: "/images/logo.webp",
 };
@@ -28,3 +28,23 @@ export const sectionIds = {
   quality: "quality",
   contact: "contact",
 } as const;
+
+/**
+ * หน้าต่าง ๆ ของเว็บไซต์ (แยกหน้าชัดเจน แทนการเลื่อนในหน้าเดียว)
+ * key → path ต่อท้าย /th หรือ /en  เช่น about → /th/about
+ */
+export const pages = {
+  home: "",
+  about: "about",
+  services: "services",
+  team: "team",
+  projects: "projects",
+  contact: "contact",
+} as const;
+export type PageKey = keyof typeof pages;
+
+/** สร้างลิงก์ไปหน้าต่าง ๆ ตามภาษา เช่น pageHref("th", "contact") → "/th/contact" */
+export function pageHref(locale: string, key: PageKey, hash?: string) {
+  const p = pages[key];
+  return `/${locale}${p ? `/${p}` : ""}${hash ? `#${hash}` : ""}`;
+}

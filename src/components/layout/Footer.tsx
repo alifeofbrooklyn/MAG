@@ -1,20 +1,20 @@
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
-import { sectionIds, site } from "@/data/site";
+import Link from "next/link";
+import { pageHref, sectionIds, site } from "@/data/site";
 import Logo from "@/components/ui/Logo";
 import { FacebookIcon } from "@/components/ui/Icons";
 
 /** 11. Footer */
-export default function Footer({ t, locale, home = true }: { t: Dictionary; locale: Locale; home?: boolean }) {
-  const b = home ? "" : `/${locale}`;
+export default function Footer({ t, locale }: { t: Dictionary; locale: Locale; home?: boolean }) {
   const quick = [
-    { href: `${b}#${sectionIds.about}`, label: t.nav.about },
-    { href: `${b}#${sectionIds.services}`, label: t.nav.services },
-    { href: `${b}#${sectionIds.products}`, label: t.nav.productsNav },
-    { href: `${b}#${sectionIds.projects}`, label: t.nav.projects },
-    { href: `${b}#${sectionIds.profile}`, label: t.nav.profile },
-    { href: `${b}#${sectionIds.quality}`, label: t.nav.quality },
-    { href: `${b}#${sectionIds.contact}`, label: t.nav.contact },
+    { href: pageHref(locale, "home"), label: (locale as string) === "th" ? "หน้าแรก" : "Home" },
+    { href: pageHref(locale, "about"), label: t.nav.about },
+    { href: pageHref(locale, "services"), label: t.nav.services },
+    { href: pageHref(locale, "team"), label: t.nav.team },
+    { href: pageHref(locale, "projects"), label: t.nav.projects },
+    { href: pageHref(locale, "about", sectionIds.quality), label: t.nav.quality },
+    { href: pageHref(locale, "contact"), label: t.nav.contact },
   ];
   const linkCls = "text-slate-300 transition-colors hover:text-white";
   const headCls = "text-sm font-semibold uppercase tracking-[0.14em] text-white";
@@ -41,9 +41,9 @@ export default function Footer({ t, locale, home = true }: { t: Dictionary; loca
           <ul className="mt-5 space-y-3">
             {quick.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className={linkCls}>
+                <Link href={l.href} className={linkCls}>
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -54,9 +54,9 @@ export default function Footer({ t, locale, home = true }: { t: Dictionary; loca
           <ul className="mt-5 space-y-3">
             {t.services.items.map((s) => (
               <li key={s.title}>
-                <a href={`${b}#${sectionIds.services}`} className={linkCls}>
+                <Link href={pageHref(locale, "services")} className={linkCls}>
                   {s.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -90,7 +90,7 @@ export default function Footer({ t, locale, home = true }: { t: Dictionary; loca
       <div className="border-t border-white/10">
         <div className="container flex max-w-8xl flex-col items-center justify-between gap-4 py-6 text-xs text-slate-400 sm:flex-row">
           <p>{t.footer.rights}</p>
-          <a href={home ? "#main" : `/${locale}`} className="inline-flex items-center gap-1.5 hover:text-white">
+          <a href="#main" className="inline-flex items-center gap-1.5 hover:text-white">
             {t.footer.backToTop}
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </a>

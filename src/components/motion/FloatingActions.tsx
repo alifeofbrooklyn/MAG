@@ -52,7 +52,7 @@ export default function FloatingActions({ phoneHref, phoneLabel, topLabel }: { p
             cy="24"
             r="20"
             fill="none"
-            stroke="#2E86AB"
+            stroke="#005EB8"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray={C}

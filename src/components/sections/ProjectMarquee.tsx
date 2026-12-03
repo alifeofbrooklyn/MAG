@@ -1,6 +1,7 @@
 import type { Dictionary, Locale } from "@/i18n";
 import { projects } from "@/data/projects";
-import { sectionIds } from "@/data/site";
+import { pageHref, sectionIds } from "@/data/site";
+import Link from "next/link";
 
 /**
  * แถบชื่อโครงการเลื่อนวนไม่สิ้นสุด (ชี้เมาส์เพื่อหยุด)
@@ -12,8 +13,8 @@ export default function ProjectMarquee({ t, locale }: { t: Dictionary; locale: L
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((it, i) => (
         <li key={i} className="flex items-center">
-          <a
-            href={`#${sectionIds.projects}`}
+          <Link
+            href={pageHref(locale, "projects")}
             tabIndex={hidden ? -1 : undefined}
             className="group flex items-baseline gap-3 px-8 transition-colors"
           >
@@ -21,7 +22,7 @@ export default function ProjectMarquee({ t, locale }: { t: Dictionary; locale: L
               {it.name}
             </span>
             <span className="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-slate-400">{it.cat}</span>
-          </a>
+          </Link>
           <span className="h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true" />
         </li>
       ))}

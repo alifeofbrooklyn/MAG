@@ -6,6 +6,7 @@ import "@fontsource-variable/noto-sans-thai";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/i18n";
 import { site } from "@/data/site";
+import NavLoader from "@/components/motion/NavLoader";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t.meta.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { th: "/th", en: "/en", "x-default": "/th" },
+      
     },
     openGraph: {
       type: "website",
@@ -29,21 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: site.name,
       title: t.meta.title,
       description: t.meta.description,
-      locale: locale === "th" ? "th_TH" : "en_US",
+      locale: (locale as string) === "th" ? "th_TH" : "en_US",
     },
     icons: { icon: "/images/logo.webp" },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#071528" },
-  ],
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
-/** สคริปต์เล็กๆ ที่รันก่อนแสดงผล เพื่อใส่ class "dark" ทันที (ไม่ให้จอกระพริบ) */
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}document.documentElement.classList.remove('no-js');try{if(/^\\/(th|en)\\/?$/.test(location.pathname)&&!sessionStorage.getItem('mag-intro'))document.documentElement.classList.add('intro');}catch(e){}})();`;
+/** สคริปต์เล็กๆ ที่รันก่อนแสดงผล (เว็บใช้โหมดสว่างอย่างเดียว ไม่มีโหมดมืด) */
+const themeScript = `(function(){document.documentElement.classList.remove('no-js');try{if(/^\\/(th|en)\\/?$/.test(location.pathname)&&!sessionStorage.getItem('mag-intro'))document.documentElement.classList.add('intro');}catch(e){}})();`;
 
 export default async function LocaleLayout({
   children,
@@ -91,7 +90,10 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <NavLoader />
+      </body>
     </html>
   );
 }

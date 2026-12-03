@@ -9,9 +9,9 @@ const en = {
       "MAG CONSULTANT CO., LTD. is a Thailand-based project management consultancy providing Project Management, Construction Management and Quantity Surveying for commercial developments and renovation projects.",
   },
   nav: {
-    about: "About Us",
-    services: "Services",
-    projects: "Project References",
+    about: "Who We Are",
+    services: "What We Do",
+    projects: "Experience",
     quality: "Quality Policy",
     profile: "Company Profile",
     productsNav: "Products",
@@ -21,7 +21,7 @@ const en = {
     language: "Language",
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
-    team: "Our Team",
+    team: "The Management Team",
   },
   hero: {
     eyebrow: "Project Management Consultancy · Thailand",

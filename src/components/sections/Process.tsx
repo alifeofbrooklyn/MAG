@@ -33,7 +33,7 @@ export default function Process({ t }: { t: Dictionary }) {
                 <li key={s.title} className="relative pl-14 lg:pl-0 lg:pt-16">
                   <span
                     className={`absolute left-0 top-0 flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full border-2 text-sm font-bold transition-all duration-500 ${
-                      on ? "scale-110 border-accent bg-accent text-white shadow-[0_0_0_8px_rgba(46,134,171,.15)]" : "border-slate-300 bg-white text-slate-400 dark:border-white/20 dark:bg-navy-900"
+                      on ? "scale-110 border-accent bg-accent text-white shadow-[0_0_0_8px_rgba(0,94,184,.15)]" : "border-slate-300 bg-white text-slate-400 dark:border-white/20 dark:bg-navy-900"
                     }`}
                   >
                     {String(i + 1).padStart(2, "0")}

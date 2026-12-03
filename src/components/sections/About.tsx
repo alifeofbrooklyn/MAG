@@ -1,14 +1,15 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import type { Dictionary } from "@/i18n";
+import type { Dictionary, Locale } from "@/i18n";
 import { images } from "@/data/images";
-import { sectionIds } from "@/data/site";
+import { pageHref, sectionIds } from "@/data/site";
+import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import Parallax from "@/components/motion/Parallax";
 
 /** 3. About — ข้อความซ้าย / รูปขวา */
-export default function About({ t }: { t: Dictionary }) {
+export default function About({ t, locale }: { t: Dictionary; locale: Locale }) {
   return (
     <section id={sectionIds.about} aria-labelledby="about-title" className="py-20 sm:py-28">
       <div className="container grid max-w-8xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -37,10 +38,10 @@ export default function About({ t }: { t: Dictionary }) {
             ))}
           </ol>
 
-          <a href={`#${sectionIds.services}`} className={buttonClass("outline", "md", "mt-10")}>
+          <Link href={pageHref(locale, "services")} className={buttonClass("outline", "md", "mt-10")}>
             {t.about.cta}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         <div className="reveal-right relative" style={{ "--d": "150ms" } as CSSProperties}>

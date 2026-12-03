@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, Calculator, Check, ClipboardList, HardHat } from "lucide-react";
-import type { Dictionary } from "@/i18n";
-import { sectionIds } from "@/data/site";
+import type { Dictionary, Locale } from "@/i18n";
+import { pageHref, sectionIds } from "@/data/site";
+import Link from "next/link";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { buttonClass } from "@/components/ui/Button";
 
@@ -15,7 +16,7 @@ const tabImages = ["/images/service.webp", "/images/about.webp", "/images/produc
 /**
  * 5. Service — แท็บ PM / CM / QS พร้อมรายละเอียดจาก Company Profile
  */
-export default function Services({ t }: { t: Dictionary }) {
+export default function Services({ t, locale }: { t: Dictionary; locale: Locale }) {
   const [tab, setTab] = useState(0);
   const [broken, setBroken] = useState<Record<number, boolean>>({});
   const tabs = t.serviceDetail.tabs;
@@ -84,10 +85,10 @@ export default function Services({ t }: { t: Dictionary }) {
                 </li>
               ))}
             </ol>
-            <a href={`#${sectionIds.contact}`} className={buttonClass("primary", "lg", "group mt-8")}>
+            <Link href={pageHref(locale, "contact")} className={buttonClass("primary", "lg", "group mt-8")}>
               {t.hero.ctaPrimary}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

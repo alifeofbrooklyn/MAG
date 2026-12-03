@@ -70,14 +70,14 @@ export async function POST(req: Request) {
 
   const html = `
   <div style="font-family:Arial,sans-serif;max-width:640px;color:#1F2933">
-    <div style="background:#0B1F3A;color:#fff;padding:18px 24px;border-radius:6px 6px 0 0">
+    <div style="background:#032A57;color:#fff;padding:18px 24px;border-radius:6px 6px 0 0">
       <strong>MAG CONSULTANT</strong> — ข้อความใหม่จากเว็บไซต์ / New website enquiry
     </div>
     <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0">
       ${rows
         .map(
           ([k, v]) =>
-            `<tr><td style="padding:10px 16px;background:#EAF3F8;width:170px;font-weight:bold;border-bottom:1px solid #e2e8f0">${k}</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0">${esc(v)}</td></tr>`,
+            `<tr><td style="padding:10px 16px;background:#E8F1FB;width:170px;font-weight:bold;border-bottom:1px solid #e2e8f0">${k}</td><td style="padding:10px 16px;border-bottom:1px solid #e2e8f0">${esc(v)}</td></tr>`,
         )
         .join("")}
       <tr><td colspan="2" style="padding:16px;white-space:pre-wrap;line-height:1.6">${esc(message)}</td></tr>

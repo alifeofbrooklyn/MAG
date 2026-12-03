@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import type { Dictionary } from "@/i18n";
+import type { Dictionary, Locale } from "@/i18n";
 import { images } from "@/data/images";
-import { sectionIds } from "@/data/site";
+import { pageHref, sectionIds } from "@/data/site";
+import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import CountUp from "@/components/ui/CountUp";
 import Magnetic from "@/components/motion/Magnetic";
@@ -28,7 +29,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  * - กรอบรูปผลงานด้านล่าง "ขยายเต็มจอ" เมื่อเลื่อนลง (หน้าจอถูกปักหมุดระหว่างเลื่อน)
  * - รูปในกรอบหมุนเวียนอัตโนมัติ
  */
-export default function Hero({ t }: { t: Dictionary }) {
+export default function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
   const reduce = useReducedMotion();
   const [ref, raw] = useScrollProgress<HTMLElement>("pin");
   const p = reduce ? 0 : raw;
@@ -96,14 +97,11 @@ export default function Hero({ t }: { t: Dictionary }) {
           </p>
           <div className="hero-in mt-7 flex flex-col items-center gap-4 sm:flex-row" style={d(600)}>
             <Magnetic>
-              <a href={`#${sectionIds.services}`} className="btn-outline-light group shine">
+              <Link href={pageHref(locale, "services")} className="btn-outline-light group shine">
                 {t.hero.ctaSecondary}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </a>
+              </Link>
             </Magnetic>
-            <a href={`#${sectionIds.profile}`} className="text-sm font-medium text-white/80 underline-offset-4 hover:text-white hover:underline">
-              {t.nav.profile}
-            </a>
           </div>
         </div>
 
@@ -160,10 +158,10 @@ export default function Hero({ t }: { t: Dictionary }) {
                 </div>
               ))}
             </dl>
-            <a href={`#${sectionIds.contact}`} className={buttonClass("white", "lg", "mt-10")} tabIndex={finalIn < 0.5 ? -1 : 0}>
+            <Link href={pageHref(locale, "contact")} className={buttonClass("white", "lg", "mt-10")} tabIndex={finalIn < 0.5 ? -1 : 0}>
               {t.hero.ctaPrimary}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
           </div>
         </div>
 

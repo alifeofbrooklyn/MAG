@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { pages, site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return ["th", "en"].map((l) => ({
-    url: `${site.url}/${l}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: l === "th" ? 1 : 0.9,
-    alternates: { languages: { th: `${site.url}/th`, en: `${site.url}/en` } },
-  }));
+  return Object.values(pages).flatMap((p) => {
+    const path = p ? `/${p}` : "";
+    return ["en"].map((l) => ({
+      url: `${site.url}/${l}${path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: p ? 0.8 : 1,
+    }));
+  });
 }
