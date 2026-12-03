@@ -51,7 +51,8 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const transparent = home && !scrolled && !open;
+  // หน้าแรกเป็นแบนเนอร์รูปภาพ → Header พื้นขาวทุกหน้า (ไม่โปร่งใสทับรูป)
+  const transparent = false;
 
   return (
     <header

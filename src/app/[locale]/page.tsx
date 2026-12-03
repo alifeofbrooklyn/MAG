@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n";
 import PageShell from "@/components/layout/PageShell";
-import Hero from "@/components/sections/Hero";
+import HomeBanner from "@/components/sections/HomeBanner";
 import Intro from "@/components/sections/Intro";
 import ProjectMarquee from "@/components/sections/ProjectMarquee";
 import Sectors from "@/components/sections/Sectors";
@@ -20,7 +20,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageShell t={t} locale={locale}>
-      <Hero t={t} locale={locale} />
+      <HomeBanner alt="MAG CONSULTANT CO., LTD. — Design & Project Consultant" />
       <Intro t={t} />
       <ProjectMarquee t={t} locale={locale} />
       <Sectors t={t} locale={locale} />
