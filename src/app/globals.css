@@ -1,8 +1,29 @@
+/* Arimo — ฟอนต์สำรองแบบ Helvetica (ใบอนุญาต Apache 2.0) สำหรับเครื่องที่ไม่มี Helvetica Neue */
+@font-face {
+  font-family: "Arimo";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/arimo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Arimo";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/arimo-latin-italic.woff2") format("woff2");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* ตัวหนังสือเนื้อหาบางแบบ Helvetica Neue Light (บน Mac) — Windows จะแสดงน้ำหนักปกติ */
+  body {
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
   html {
     scroll-behavior: smooth;
     /* เผื่อพื้นที่ให้ header แบบ sticky เวลาเลื่อนไปที่ #section */
@@ -23,7 +44,7 @@
   html, body { overflow-x: clip; }
   body {
     @apply bg-white text-ink antialiased dark:bg-navy-900 dark:text-slate-200;
-    font-feature-settings: "cv11", "ss01";
+    /* (ค่า font-feature ของ Inter เดิมถูกนำออก) */
   }
   /* ภาษาไทยอ่านง่ายขึ้นเมื่อเพิ่มระยะบรรทัด */
   html[lang="th"] body { line-height: 1.7; }
