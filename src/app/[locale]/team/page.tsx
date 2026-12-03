@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { GraduationCap, Briefcase, Building2 } from "lucide-react";
 import { getDictionary, isLocale } from "@/i18n";
 import PageShell from "@/components/layout/PageShell";
 import PageHero from "@/components/layout/PageHero";
@@ -7,80 +7,49 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import { pageMetadata, pageTitle } from "@/lib/pageMeta";
 import { team } from "@/data/team";
 
-/** หน้า The Management Team — แก้ข้อมูลที่ src/data/team.ts */
+/**
+ * หน้า The Management Team — แสดงแค่ รูป / ชื่อ / ตำแหน่ง
+ * แก้ข้อมูลที่ src/data/team.ts  (ใส่รูป: วางไฟล์ใน public/images/team/ แล้วกรอก photo)
+ */
 export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) => pageMetadata(params, "team");
 
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const h = "flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent";
 
   return (
     <PageShell t={t} locale={locale}>
       <PageHero locale={locale} title={pageTitle(t, "team")} subtitle={t.team.intro} />
-      <section className="bg-white py-16 sm:py-24 dark:bg-navy-900">
-          <div className="container max-w-6xl space-y-16">
-            {team.map((m, i) => (
-              <article key={m.initials} className="reveal grid gap-8 lg:grid-cols-12" style={{ ["--d" as string]: `${i * 80}ms` }}>
-                <div className="lg:col-span-4">
-                  <div className="lg:sticky lg:top-28">
-                    <div className="flex h-28 w-28 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-navy text-3xl font-bold tracking-wide text-white shadow-xl">
-                      {m.initials}
-                    </div>
-                    <h2 className="mt-6 text-2xl font-bold text-navy dark:text-white">{m.name[locale]}</h2>
-                    <p className="mt-1 font-medium text-brand dark:text-accent-light">{m.role[locale]}</p>
-                  </div>
-                </div>
 
-                <div className="space-y-8 lg:col-span-8">
-                  {m.education.length > 0 && (
-                    <div>
-                      <p className={h}><GraduationCap className="h-4 w-4" aria-hidden="true" />{t.team.education}</p>
-                      <ul className="mt-3 space-y-2 text-slate-700 dark:text-slate-300">
-                        {m.education.map((e) => <li key={e.en}>{e[locale]}</li>)}
-                      </ul>
-                    </div>
-                  )}
-                  {m.positions.length > 0 && (
-                    <div>
-                      <p className={h}><Briefcase className="h-4 w-4" aria-hidden="true" />{t.team.positions}</p>
-                      <ol className="mt-3 border-l border-slate-200 dark:border-white/10">
-                        {m.positions.map((p) => (
-                          <li key={p.period + p.title} className="relative py-2 pl-6 before:absolute before:-left-[5px] before:top-4 before:h-2.5 before:w-2.5 before:rounded-full before:bg-accent">
-                            <span className="text-sm tabular-nums text-slate-400">{p.period}</span>
-                            <p className="font-semibold text-navy dark:text-white">{p.title}</p>
-                            <p className="text-sm text-slate-600 dark:text-slate-400">{p.company}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  )}
-                  {m.experience.length > 0 && (
-                    <div>
-                      <p className={h}><Building2 className="h-4 w-4" aria-hidden="true" />{t.team.experience}</p>
-                      <div className="mt-3 space-y-3">
-                        {m.experience.map((g) => (
-                          <details key={g.period + (g.company ?? "")} className="group rounded-xl border border-slate-200 p-4 open:bg-sky-soft/40 dark:border-white/10 dark:open:bg-white/5">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-navy dark:text-white">
-                              <span>{g.period}{g.company ? ` · ${g.company}` : ""}</span>
-                              <span className="rounded-full bg-sky-soft px-2.5 py-0.5 text-xs text-brand dark:bg-white/10 dark:text-accent-light">
-                                {g.projects.length} {t.team.projects}
-                              </span>
-                            </summary>
-                            <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm text-slate-700 sm:grid-cols-2 dark:text-slate-300">
-                              {g.projects.map((p) => <li key={p} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />{p}</li>)}
-                            </ul>
-                          </details>
-                        ))}
-                      </div>
-                    </div>
+      <section className="bg-white py-20 sm:py-28">
+        <div className="container max-w-6xl">
+          <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((m, i) => (
+              <li key={m.initials} className="reveal group text-center" style={{ ["--d" as string]: `${i * 100}ms` }}>
+                <div className="relative mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-navy shadow-card transition-shadow duration-500 group-hover:shadow-lift">
+                  {m.photo ? (
+                    <Image
+                      src={m.photo}
+                      alt={m.name[locale]}
+                      fill
+                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <span className="absolute inset-0 flex items-center justify-center text-6xl font-semibold tracking-wide text-white/90">
+                      {m.initials}
+                    </span>
                   )}
                 </div>
-              </article>
+                <h2 className="mt-6 text-xl font-semibold text-navy">{m.name[locale]}</h2>
+                <p className="mt-1.5 text-sm font-medium uppercase tracking-[0.14em] text-brand">{m.role[locale]}</p>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </div>
+      </section>
+
       <CtaBanner t={t} locale={locale} />
     </PageShell>
   );

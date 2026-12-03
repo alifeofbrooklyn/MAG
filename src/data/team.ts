@@ -13,6 +13,8 @@ export type Member = {
   name: Text;
   role: Text;
   initials: string;
+  /** รูปผู้บริหาร เช่น "/images/team/chkri.jpg" (ไม่ใส่ = แสดงอักษรย่อแทน) */
+  photo?: string;
   education: Text[];
   positions: { period: string; title: string; company: string }[];
   experience: ExperienceGroup[];
