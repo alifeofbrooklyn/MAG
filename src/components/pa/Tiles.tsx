@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export function TileGrid({ children, cols = 3, className = "" }: { children: ReactNode; cols?: 2 | 3 | 4; className?: string }) {
   const c = cols === 4 ? "lg:grid-cols-4 sm:grid-cols-2" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
-  return <div className={`grid grid-cols-1 ${c} auto-rows-[minmax(300px,auto)] lg:auto-rows-[minmax(340px,auto)] ${className}`}>{children}</div>;
+  return <div className={`grid grid-cols-1 ${c} auto-rows-[minmax(240px,auto)] sm:auto-rows-[minmax(300px,auto)] lg:auto-rows-[minmax(340px,auto)] ${className}`}>{children}</div>;
 }
 
 export function TextTile({
@@ -22,7 +22,7 @@ export function TextTile({
   center?: boolean;
 }) {
   return (
-    <div className={`reveal flex flex-col bg-tint p-8 pt-10 ${center ? "justify-center" : "justify-start"} ${className}`}>
+    <div className={`reveal flex flex-col bg-tint px-5 py-8 sm:p-8 sm:pt-10 ${center ? "justify-center" : "justify-start"} ${className}`}>
       {title ? <h2 className="pa-h4 text-navy">{title}</h2> : null}
       <div className="pa-text text-navy">{children}</div>
     </div>
@@ -31,7 +31,7 @@ export function TextTile({
 
 export function ImageTile({ src, alt, className = "", caption }: { src: string; alt: string; className?: string; caption?: string }) {
   return (
-    <div className={`group relative min-h-[300px] overflow-hidden bg-navy ${className}`}>
+    <div className={`group relative min-h-[240px] overflow-hidden bg-navy sm:min-h-[300px] ${className}`}>
       <Image
         src={src}
         alt={alt}

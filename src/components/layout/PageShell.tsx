@@ -12,7 +12,7 @@ export default function PageShell({ t, locale, children }: { t: Dictionary; loca
   return (
     <>
       <Header t={t} locale={locale} />
-      <main id="main" className="bg-white pt-[72px]">{children}</main>
+      <main id="main" className="bg-white lg:pt-[72px]">{children}</main>
       <Footer t={t} locale={locale} />
       <Reveal />
       <SmoothScroll />

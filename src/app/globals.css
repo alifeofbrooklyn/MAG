@@ -439,6 +439,16 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
 .pa-text p, .pa-text ul, .pa-text ol { margin-bottom: 15px; }
 .pa-text > :last-child { margin-bottom: 0; }
 @media (max-width: 639px) {
-  .pa-title, .pa-title-lg { font-size: 36px; }
+  .pa-title, .pa-title-lg { font-size: 34px; }
   .pa-quote { font-size: 34px; }
+}
+
+/* =========================================================
+   ไม่มี motion ของข้อความ/เนื้อหาทั้งเว็บ — แสดงผลทันที (แบบ projectsasia.co.th)
+   ========================================================= */
+.reveal, .reveal-left, .reveal-right, .reveal-zoom, .hero-in, .word-in, .card-in {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
 }

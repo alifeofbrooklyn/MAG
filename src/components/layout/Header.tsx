@@ -33,18 +33,52 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = open ? "hidden" : "";
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-brand text-white shadow-[0_2px_14px_rgba(0,0,0,.18)]">
-      <div className="flex h-[72px] items-stretch justify-between pl-5 sm:pl-8">
+    <header className="relative z-50 bg-brand text-white lg:fixed lg:inset-x-0 lg:top-0 lg:shadow-[0_2px_14px_rgba(0,0,0,.18)]">
+      {/* ===== มือถือ / แท็บเล็ต (แบบ projectsasia): โลโก้กลาง + ปุ่ม Menu กลาง + รายการเมนูลงมา ===== */}
+      <div className="flex flex-col items-center px-5 pb-6 pt-7 lg:hidden">
+        <Link href={pageHref(locale, "home")} aria-label="MAG CONSULTANT — Home">
+          <Image src="/images/logo-white.png" alt="MAG CONSULTANT CO., LTD." width={150} height={78} priority className="h-[60px] w-auto" />
+        </Link>
+        <div className="relative mt-6 w-[200px]">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="flex h-9 w-full items-center bg-navy-900 px-2.5 text-[15px] font-light text-white"
+          >
+            {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            <span className="flex-1 pr-6 text-center">{t.nav.menu}</span>
+          </button>
+          <nav id="mobile-menu" hidden={!open} aria-label="Mobile" className="absolute inset-x-0 top-full border border-t-0 border-navy-900 bg-tint shadow-lg">
+            <ul className="py-1.5">
+              {items.map((l) => (
+                <li key={l.id}>
+                  <Link
+                    href={pageHref(locale, l.id)}
+                    onClick={() => setOpen(false)}
+                    aria-current={active === l.id ? "page" : undefined}
+                    className={`block px-3 py-2 text-center text-[13px] text-navy ${active === l.id ? "font-bold" : "font-light"}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      {/* ===== จอคอม: โลโก้ซ้าย เมนูขวา คั่นด้วยเส้น ===== */}
+      <div className="hidden h-[72px] items-stretch justify-between pl-8 lg:flex">
         <Link href={pageHref(locale, "home")} className="flex items-center" aria-label="MAG CONSULTANT — Home">
           <Image src="/images/logo-white.png" alt="MAG CONSULTANT CO., LTD." width={120} height={62} priority className="h-11 w-auto" />
         </Link>
-
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main">
           <ul className="flex h-full">
             {items.map((l) => {
               const isActive = active === l.id;
@@ -64,35 +98,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
             })}
           </ul>
         </nav>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? t.nav.close : t.nav.menu}
-          className="flex w-[72px] items-center justify-center border-l border-white/30 lg:hidden"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </div>
-
-      {/* เมนูมือถือ */}
-      <nav id="mobile-menu" hidden={!open} aria-label="Mobile" className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/20 bg-brand-dark lg:hidden">
-        <ul>
-          {items.map((l) => (
-            <li key={l.id} className="border-b border-white/10">
-              <Link
-                href={pageHref(locale, l.id)}
-                onClick={() => setOpen(false)}
-                className={`block px-6 py-4 text-[14px] ${active === l.id ? "font-bold text-white" : "font-light text-white/90"}`}
-              >
-                {l.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }
