@@ -27,7 +27,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageShell t={t} locale={locale}>
-      <PageBanner src="/images/products/hero-driveway.webp" alt="" tall />
+      <PageBanner src="/images/service.webp" alt="MAG CONSULTANT team meeting" tall />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <div className="reveal flex flex-col justify-center bg-tint px-8 py-14 sm:col-span-2 lg:col-span-1 lg:px-10">
           <h1 className="pa-title-lg text-navy">{pageTitle(t, "team")}</h1>

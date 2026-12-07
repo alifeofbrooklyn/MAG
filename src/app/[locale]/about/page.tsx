@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             approved project budget; and to the specified quality required for the project.
           </p>
         </TextTile>
-        <ImageTile src="/images/about.webp" alt={t.about.imageAlt} className="lg:row-span-2" />
+        <ImageTile src="/images/gallery/yannawa-01.webp" alt="Yannawa Residence" className="lg:row-span-2" />
 
         <TextTile title={t.why.title}>
           <p>

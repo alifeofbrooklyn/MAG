@@ -28,17 +28,17 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <PageShell t={t} locale={locale}>
-      <PageBanner src="/images/products/hero-dplus-office.webp" alt="" title={pageTitle(t, "services")} />
+      <PageBanner src="/images/products/hero-volvo.webp" alt="" title={pageTitle(t, "services")} />
       <TileGrid>
         <ImageTile src="/images/products/hero-openplan.webp" alt="Interior project" />
         <ImageTile src="/images/projects/mag-kene.webp" alt="Kene Hotel Bangkok" />
         <QuoteTile quote={t.hero.tagline} />
 
         <Service s={pm} />
-        <ImageTile src="/images/service.webp" alt="Project meeting" />
+        <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" />
         <Service s={cm} />
 
-        <ImageTile src="/images/projects/mag-harn.webp" alt="Harn Office Building" />
+        <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" />
         <Service s={qs} />
         <ImageTile src="/images/projects/mag-vista.webp" alt="Vista Hotel" />
 
@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
         </TextTile>
-        <ImageTile src="/images/projects/mag-volvo.webp" alt="Show Room VOLVO" />
+        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" />
       </TileGrid>
     </PageShell>
   );
