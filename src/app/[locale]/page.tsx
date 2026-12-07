@@ -2,16 +2,13 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n";
 import PageShell from "@/components/layout/PageShell";
 import HomeBanner from "@/components/sections/HomeBanner";
-import Intro from "@/components/sections/Intro";
-import ProjectMarquee from "@/components/sections/ProjectMarquee";
-import Sectors from "@/components/sections/Sectors";
-import WhyUs from "@/components/sections/WhyUs";
-import CtaBanner from "@/components/sections/CtaBanner";
 import IntroLoader from "@/components/motion/IntroLoader";
+import { ImageTile, TextTile, TileGrid } from "@/components/pa/Tiles";
+import { site } from "@/data/site";
 
 /**
- * หน้าแรก — ภาพรวมสั้น ๆ แล้วพาไปหน้าต่าง ๆ
- * (รายละเอียดแยกอยู่หน้า about / services / products / projects / profile / contact)
+ * หน้าแรก (โครงแบบ projectsasia.co.th)
+ * แบนเนอร์ → ตาราง 3 คอลัมน์ ช่องข้อความสลับช่องรูป
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -20,12 +17,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageShell t={t} locale={locale}>
-      <HomeBanner alt="MAG CONSULTANT CO., LTD. — Design & Project Consultant" />
-      <Intro t={t} />
-      <ProjectMarquee t={t} locale={locale} />
-      <Sectors t={t} locale={locale} />
-      <WhyUs t={t} />
-      <CtaBanner t={t} locale={locale} />
+      <HomeBanner alt={`${site.name} — Design & Project Consultant`} />
+      <TileGrid>
+        <TextTile title={site.shortName}>
+          <p>{t.about.p1}</p>
+          <p>{t.about.p2}</p>
+          <p>{t.about.p3}</p>
+        </TextTile>
+        <ImageTile src="/images/products/hero-ratchawong.webp" alt="The Ratchawong Hotel" />
+        <ImageTile src="/images/projects/mag-oblique.webp" alt="OBLIQUE RESIDENCE" />
+
+        <TextTile title={t.intro.eyebrow}>
+          <p>{t.intro.statement}</p>
+          <p>{t.serviceDetail.intro}</p>
+        </TextTile>
+        <ImageTile src="/images/projects/mag-avani.webp" alt="Avani Samui" />
+        <ImageTile src="/images/products/hero-harn.webp" alt="Harn Office Building" />
+
+        <ImageTile src="/images/projects/mag-baan100.webp" alt="Baan 100 – Royal Bangkok Sports Club" />
+        <TextTile title={t.mission.eyebrow}>
+          <p>{t.mission.lead}</p>
+          <p>
+            {t.mission.items.map((m) => m.title).join(" · ")}
+          </p>
+          <p>{t.quality.quote}</p>
+        </TextTile>
+        <ImageTile src="/images/projects/mag-yannawa.webp" alt="Yannawa Residence" />
+      </TileGrid>
       <IntroLoader tagline={t.hero.tagline} />
     </PageShell>
   );

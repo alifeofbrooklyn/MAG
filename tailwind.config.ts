@@ -15,6 +15,8 @@ const config: Config = {
         brand: { DEFAULT: "#005EB8", dark: "#004A92" },
         accent: { DEFAULT: "#005EB8", light: "#5FA3E8" },
         sky: { soft: "#E8F1FB" },
+        // พื้นช่องข้อความแบบ projectsasia (โทนฟ้าอ่อนของ PMS 300)
+        tint: "#EEF4FB",
         ink: "#1F2933",
         mist: "#F3F7FC",
       },

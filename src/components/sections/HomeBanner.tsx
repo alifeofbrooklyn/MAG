@@ -7,7 +7,7 @@ import banner from "../../../public/images/home-banner.jpg";
  */
 export default function HomeBanner({ alt }: { alt: string }) {
   return (
-    <section aria-label={alt} className="bg-navy-900 pt-[4.5rem]">
+    <section aria-label={alt} className="bg-navy-900">
       <Image src={banner} alt={alt} priority sizes="100vw" placeholder="blur" className="block h-auto w-full" />
     </section>
   );

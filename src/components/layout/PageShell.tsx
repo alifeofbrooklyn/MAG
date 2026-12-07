@@ -7,12 +7,12 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import FloatingActions from "@/components/motion/FloatingActions";
 import { site } from "@/data/site";
 
-/** โครงหน้าที่ใช้ร่วมกันทุกหน้า: Header + เนื้อหา + Footer + ลูกเล่นเสริม */
+/** โครงหน้าที่ใช้ร่วมกันทุกหน้า: Header (สูง 72px) + เนื้อหา + Footer + ปุ่มลอย */
 export default function PageShell({ t, locale, children }: { t: Dictionary; locale: Locale; children: ReactNode }) {
   return (
     <>
       <Header t={t} locale={locale} />
-      <main id="main">{children}</main>
+      <main id="main" className="bg-white pt-[72px]">{children}</main>
       <Footer t={t} locale={locale} />
       <Reveal />
       <SmoothScroll />
