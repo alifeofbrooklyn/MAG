@@ -29,21 +29,31 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <PageShell t={t} locale={locale}>
       <PageBanner src="/images/products/hero-volvo.webp" alt="" title={pageTitle(t, "services")} />
+      {/* แถวบน: รูป 2 ช่อง + คำคมกึ่งกลาง (จอกลาง: คำคมเต็มแถว) */}
       <TileGrid>
         <ImageTile src="/images/products/hero-openplan.webp" alt="Interior project" />
         <ImageTile src="/images/projects/mag-kene.webp" alt="Kene Hotel Bangkok" />
-        <QuoteTile quote={t.hero.tagline} />
+        <QuoteTile quote={t.hero.tagline} className="md:col-span-2 lg:col-span-1" />
+      </TileGrid>
 
+      {/* บริการเรียง PM → QS → CM ในคอลัมน์ซ้ายเสมอ รูปอยู่ด้านขวา */}
+      <TileGrid>
         <Service s={pm} />
         <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" />
-        <Service s={cm} />
+        <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" className="hidden lg:block" />
 
-        <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" />
         <Service s={qs} />
         <ImageTile src="/images/projects/mag-vista.webp" alt="Vista Hotel" />
+        <ImageTile src="/images/projects/mag-plume.webp" alt="Residential project" className="hidden lg:block" />
 
-        <TextTile title={t.process.title} className="lg:col-span-2">
-          <div className="max-w-[62ch] space-y-[15px] text-[15px] leading-[1.6]">
+        <Service s={cm} />
+        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" />
+        <ImageTile src="/images/gallery/baan100-08.webp" alt="Baan 100 – Royal Bangkok Sports Club" className="hidden lg:block" />
+      </TileGrid>
+
+      <TileGrid cols={2}>
+        <TextTile title={t.process.title} className="md:col-span-2">
+          <div className="max-w-[70ch] space-y-[15px] text-[15px] leading-[1.6]">
             <p>{t.process.intro}</p>
             <p>
               We start by defining goals, scope, budget and programme with the client from day one. We then coordinate designers,
@@ -52,7 +62,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
         </TextTile>
-        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" />
       </TileGrid>
     </PageShell>
   );
