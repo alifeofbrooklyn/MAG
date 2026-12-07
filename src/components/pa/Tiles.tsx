@@ -50,7 +50,7 @@ export function QuoteTile({ quote, className = "" }: { quote: string; className?
   return (
     <div className={`reveal flex flex-col items-center justify-center bg-tint px-10 py-14 text-center ${className}`}>
       <span aria-hidden="true" className="font-serif text-[110px] leading-[0.6] text-brand/35">&ldquo;</span>
-      <p className="pa-quote mt-6 max-w-md text-navy">{quote}</p>
+      <p className="pa-quote mt-6 text-balance text-navy">{quote}</p>
       <span aria-hidden="true" className="mt-10 font-serif text-[110px] leading-[0.3] text-brand/35">&rdquo;</span>
     </div>
   );

@@ -32,17 +32,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <TileGrid>
         <ImageTile src="/images/products/hero-openplan.webp" alt="Interior project" />
         <ImageTile src="/images/projects/mag-kene.webp" alt="Kene Hotel Bangkok" />
-        <QuoteTile quote={t.hero.tagline} />
+        <QuoteTile quote={t.hero.tagline} className="lg:row-span-2" />
 
         <Service s={pm} />
         <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" />
-        <Service s={cm} />
 
         <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" />
         <Service s={qs} />
         <ImageTile src="/images/projects/mag-vista.webp" alt="Vista Hotel" />
 
-        <TextTile title={t.process.title} className="lg:col-span-2">
+        <TextTile title={t.process.title}>
           <div className="max-w-[62ch] space-y-[15px] text-[15px] leading-[1.6]">
             <p>{t.process.intro}</p>
             <p>
@@ -52,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
         </TextTile>
+        <Service s={cm} />
         <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" />
       </TileGrid>
     </PageShell>

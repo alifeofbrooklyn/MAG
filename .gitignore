@@ -5,3 +5,8 @@ out
 .env
 *.tsbuildinfo
 .DS_Store
+
+# ไฟล์รูปต้นฉบับ/อัปสเกล และไฟล์ที่ Claude ส่งมา (ไม่ขึ้น GitHub)
+MAG-images-upscale/
+Claude outputs/
+*.zip
