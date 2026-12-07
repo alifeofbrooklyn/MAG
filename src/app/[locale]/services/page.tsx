@@ -13,14 +13,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const [pm, cm, qs] = t.serviceDetail.tabs;
+  // คำอธิบายบริการแบบบทความ (ข้อมูลเดียวกับรายการเดิม)
+  const prose: Record<string, string> = {
+    PM: "We set the project objectives and plan together with the client, coordinate the design team and all stakeholders, review the programme and progress throughout the development, and coordinate the project close-out.",
+    CM: "We coordinate construction delivery on site, review progress against the programme, check the quality of work against the specifications, and coordinate completion and handover to the client.",
+    QS: "We prepare the budget and cost plan, measure quantities and review costs, support tendering and commercial matters, and review variations through to the final account.",
+  };
   const Service = ({ s }: { s: typeof pm }) => (
     <TextTile title={s.title}>
       <p>{s.lead}</p>
-      <ul>
-        {s.points.map((p) => (
-          <li key={p}>– {p}</li>
-        ))}
-      </ul>
+      <p>{prose[s.key]}</p>
     </TextTile>
   );
 
@@ -41,18 +43,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ImageTile src="/images/projects/mag-vista.webp" alt="Vista Hotel" />
 
         <TextTile title={t.process.title} className="lg:col-span-2">
-          <p>{t.process.intro}</p>
-          <ol className="grid gap-x-8 gap-y-[15px] sm:grid-cols-2">
-            {t.process.steps.map((s, i) => (
-              <li key={s.title}>
-                <span>
-                  {i + 1}. {s.title}
-                </span>
-                <br />
-                {s.desc}
-              </li>
-            ))}
-          </ol>
+          <div className="max-w-[62ch] space-y-[15px] text-[15px] leading-[1.6]">
+            <p>{t.process.intro}</p>
+            <p>
+              We start by defining goals, scope, budget and programme with the client from day one. We then coordinate designers,
+              consultants and stakeholders around one clear plan, and track progress against the programme to keep the project on
+              course. Finally, we manage completion, handover and close-out so that nothing is left behind.
+            </p>
+          </div>
         </TextTile>
         <ImageTile src="/images/projects/mag-volvo.webp" alt="Show Room VOLVO" />
       </TileGrid>

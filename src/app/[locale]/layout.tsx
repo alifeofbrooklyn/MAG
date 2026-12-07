@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import "@fontsource-variable/inter";
 import "../globals.css";
 import { getDictionary, isLocale, locales } from "@/i18n";
 import { site } from "@/data/site";

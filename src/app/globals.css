@@ -392,7 +392,7 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
   transition: opacity 0.2s ease, visibility 0s;
 }
 /* Dots Chase — จุดไล่กันแบบ iOS */
-.ld-ios { position: relative; width: 52px; height: 52px; }
+.ld-ios { position: relative; width: 30px; height: 30px; }
 .ld-ios span {
   position: absolute;
   inset: 0;
@@ -403,9 +403,9 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
+  width: 4.5px;
+  height: 4.5px;
+  margin-left: -2.25px;
   border-radius: 50%;
   background: #cbd5e1;
 }
@@ -434,10 +434,11 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
 .pa-h2       { font-weight: 300; font-size: 28px; line-height: 1;   letter-spacing: 1px; }   /* Highlighted Projects / ชื่อบริษัทหน้า Contact */
 .pa-h3       { font-weight: 300; font-size: 24px; line-height: 1.2; letter-spacing: 1px; }   /* ชื่อโครงการ */
 .pa-h4       { font-weight: 300; font-size: 20px; line-height: 1;   letter-spacing: 1px; margin-bottom: 15px; } /* หัวข้อในช่อง */
-.pa-quote    { font-weight: 100; font-size: 28px; line-height: 1;   letter-spacing: 1px; }   /* คำคม */
-.pa-text     { font-weight: 300; font-size: 14px; line-height: 1.3; }
+.pa-quote    { font-weight: 100; font-size: 44px; line-height: 1.15; letter-spacing: 1px; }   /* คำคม */
+.pa-text     { font-weight: 300; font-size: 14px; line-height: 1.45; }
 .pa-text p, .pa-text ul, .pa-text ol { margin-bottom: 15px; }
 .pa-text > :last-child { margin-bottom: 0; }
 @media (max-width: 639px) {
   .pa-title, .pa-title-lg { font-size: 36px; }
+  .pa-quote { font-size: 34px; }
 }

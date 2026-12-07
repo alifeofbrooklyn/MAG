@@ -22,7 +22,7 @@ export function TextTile({
   center?: boolean;
 }) {
   return (
-    <div className={`reveal flex flex-col bg-tint p-8 ${center ? "justify-center" : "justify-center"} ${className}`}>
+    <div className={`reveal flex flex-col bg-tint p-8 pt-10 ${center ? "justify-center" : "justify-start"} ${className}`}>
       {title ? <h2 className="pa-h4 text-navy">{title}</h2> : null}
       <div className="pa-text text-navy">{children}</div>
     </div>
@@ -49,9 +49,9 @@ export function ImageTile({ src, alt, className = "", caption }: { src: string; 
 export function QuoteTile({ quote, className = "" }: { quote: string; className?: string }) {
   return (
     <div className={`reveal flex flex-col items-center justify-center bg-tint px-10 py-14 text-center ${className}`}>
-      <span aria-hidden="true" className="font-serif text-[64px] leading-none text-brand/40">&ldquo;</span>
-      <p className="pa-quote mt-2 max-w-sm text-navy">{quote}</p>
-      <span aria-hidden="true" className="mt-4 font-serif text-[64px] leading-none text-brand/40">&rdquo;</span>
+      <span aria-hidden="true" className="font-serif text-[110px] leading-[0.6] text-brand/35">&ldquo;</span>
+      <p className="pa-quote mt-6 max-w-md text-navy">{quote}</p>
+      <span aria-hidden="true" className="mt-10 font-serif text-[110px] leading-[0.3] text-brand/35">&rdquo;</span>
     </div>
   );
 }

@@ -23,8 +23,8 @@ const config: Config = {
       fontFamily: {
         // ฟอนต์แบบเว็บ projectsasia.co.th = Helvetica Neue
         // Mac / iPhone / iPad มี Helvetica Neue ในเครื่อง → ใช้ตัวจริง
-        // Windows / Android ไม่มี → ใช้ Arimo (ฟอนต์ฟรีหน้าตาแบบ Helvetica ฝังไว้ที่ public/fonts)
-        sans: ['"Helvetica Neue"', "Helvetica", '"Arimo"', "Arial", "sans-serif"],
+        // Windows / Android ไม่มี → ใช้ Inter (มีน้ำหนักบาง 100–300 จริง ให้ตัวหนังสือเรียวบางแบบ Helvetica Neue Light)
+        sans: ['"Helvetica Neue"', '"Inter Variable"', "Helvetica", "Arial", "sans-serif"],
       },
       maxWidth: { "8xl": "88rem" },
       boxShadow: {

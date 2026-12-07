@@ -37,9 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <ImageTile src="/images/projects/mag-baan100.webp" alt="Baan 100 – Royal Bangkok Sports Club" />
         <TextTile title={t.mission.eyebrow}>
           <p>{t.mission.lead}</p>
-          <p>
-            {t.mission.items.map((m) => m.title).join(" · ")}
-          </p>
+          <p>Every project is delivered on time, within budget and to the specified quality.</p>
           <p>{t.quality.quote}</p>
         </TextTile>
         <ImageTile src="/images/projects/mag-yannawa.webp" alt="Yannawa Residence" />
