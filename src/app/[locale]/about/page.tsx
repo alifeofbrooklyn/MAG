@@ -25,10 +25,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </TextTile>
         <TextTile title={t.mission.eyebrow}>
           <p>{t.mission.lead}</p>
-          <ul className="space-y-1">
+          <ul>
             {t.mission.items.map((m) => (
               <li key={m.title}>
-                <span className="font-medium text-navy">{m.title}</span> — {m.desc}
+                <span>{m.title}</span> — {m.desc}
               </li>
             ))}
           </ul>
@@ -36,10 +36,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ImageTile src="/images/about.webp" alt={t.about.imageAlt} className="lg:row-span-2" />
 
         <TextTile title={t.why.title}>
-          <ul className="space-y-2">
+          <ul>
             {t.why.items.map((w) => (
               <li key={w.title}>
-                <span className="font-medium text-navy">{w.title}</span> — {w.desc}
+                <span>{w.title}</span> — {w.desc}
               </li>
             ))}
           </ul>

@@ -16,7 +16,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const Service = ({ s }: { s: typeof pm }) => (
     <TextTile title={s.title}>
       <p>{s.lead}</p>
-      <ul className="space-y-1">
+      <ul>
         {s.points.map((p) => (
           <li key={p}>– {p}</li>
         ))}
@@ -42,10 +42,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
         <TextTile title={t.process.title} className="lg:col-span-2">
           <p>{t.process.intro}</p>
-          <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <ol className="grid gap-x-8 gap-y-[15px] sm:grid-cols-2">
             {t.process.steps.map((s, i) => (
               <li key={s.title}>
-                <span className="font-medium text-navy">
+                <span>
                   {i + 1}. {s.title}
                 </span>
                 <br />

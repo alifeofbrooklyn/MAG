@@ -1,25 +1,25 @@
 import type { Dictionary, Locale } from "@/i18n";
 import { site } from "@/data/site";
 
-/** Footer แบบ projectsasia.co.th — ชื่อบริษัท ที่อยู่ โทร อีเมล อยู่กึ่งกลาง */
+/** Footer — พื้น PMS 300 ข้อความกึ่งกลาง: ชื่อบริษัท / ที่อยู่ / โทร / อีเมล / ลิขสิทธิ์ */
 export default function Footer({ t }: { t: Dictionary; locale: Locale; home?: boolean }) {
   return (
-    <footer className="bg-navy-900 px-5 py-10 text-center text-[0.8rem] font-light leading-7 text-white/85">
-      <p className="text-[0.95rem] text-accent-light">{site.name}</p>
-      <p className="mx-auto mt-2 max-w-xl">{t.company.address}</p>
+    <footer className="bg-brand px-5 py-3.5 text-center text-[12px] font-light leading-[1.6] text-white">
+      <p className="mb-[6px] text-[14px] leading-none tracking-[1px] text-[#9FD4FF]">Mag Consultant Co., Ltd</p>
+      <p className="mt-0.5">{t.company.address}</p>
       <p>
         Tel.{" "}
-        <a href={site.phoneHref} className="hover:text-white hover:underline">
+        <a href={site.phoneHref} className="hover:underline">
           {site.phone}
         </a>
       </p>
       <p>
         E-mail :{" "}
-        <a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-white">
+        <a href={`mailto:${site.email}`} className="hover:underline">
           {site.email}
         </a>
       </p>
-      <p className="mt-5 text-[0.72rem] text-white/45">© copyright {new Date().getFullYear()} {site.name}</p>
+      <p className="mt-2.5">© copyright {new Date().getFullYear()} MAG Consultant</p>
     </footer>
   );
 }

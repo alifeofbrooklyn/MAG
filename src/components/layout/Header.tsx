@@ -53,8 +53,8 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
                   <Link
                     href={pageHref(locale, l.id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`flex h-full items-end px-4 pb-3 text-[0.88rem] tracking-[0.01em] transition-colors xl:px-5 ${
-                      isActive ? "bg-white/10 font-semibold text-white" : "font-light text-white/85 hover:bg-white/10 hover:text-white"
+                    className={`flex h-full items-end px-[15px] pb-[14px] text-[14px] leading-[1.2] transition-colors ${
+                      isActive ? "bg-white/10 font-bold text-white" : "font-light text-white/90 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {l.label}
@@ -85,7 +85,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
               <Link
                 href={pageHref(locale, l.id)}
                 onClick={() => setOpen(false)}
-                className={`block px-6 py-4 text-base ${active === l.id ? "font-semibold text-white" : "font-light text-white/85"}`}
+                className={`block px-6 py-4 text-[14px] ${active === l.id ? "font-bold text-white" : "font-light text-white/90"}`}
               >
                 {l.label}
               </Link>

@@ -25,8 +25,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" caption="Setthasiri Pattanakarn Clubhouse" />
         </div>
         <div className="bg-tint px-6 py-12 sm:px-10 lg:px-14">
-          <h1 className="text-[1.6rem] font-light tracking-[0.02em] text-navy">{site.name}</h1>
-          <address className="mt-3 text-[0.92rem] font-light not-italic leading-relaxed text-navy/80">
+          <h1 className="pa-h2 mb-[15px] text-navy">{site.name}</h1>
+          <address className="pa-text not-italic text-navy">
             {t.company.address}
             <br />
             Tel. <a href={site.phoneHref} className="hover:underline">{site.phone}</a>

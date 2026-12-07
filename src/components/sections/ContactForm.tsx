@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
-import { buttonClass } from "@/components/ui/Button";
 
 type Status = "idle" | "sending" | "success" | "error" | "invalid";
 
@@ -40,7 +39,7 @@ export default function ContactForm({ t, locale }: { t: Dictionary; locale: Loca
     }
   }
 
-  const label = "mb-1.5 block text-sm font-medium text-navy dark:text-slate-200";
+  const label = "mb-1 block text-[14px] font-light leading-[1.3] text-navy";
   const req = (
     <span className="text-accent" aria-hidden="true">
       {" "}
@@ -49,10 +48,10 @@ export default function ContactForm({ t, locale }: { t: Dictionary; locale: Loca
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card p-6 sm:p-8 lg:p-10" aria-describedby="form-status">
-      <h3 className="text-xl font-bold text-navy dark:text-white">{f.title}</h3>
+    <form onSubmit={onSubmit} noValidate className="text-navy" aria-describedby="form-status">
+      <h3 className="sr-only">{f.title}</h3>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-[15px] sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>
             {f.name}
@@ -93,9 +92,9 @@ export default function ContactForm({ t, locale }: { t: Dictionary; locale: Loca
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-slate-500 dark:text-slate-400">{f.privacy}</p>
-        <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "lg", "sm:min-w-44")}>
+      <div className="mt-[15px] flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[12px] font-light text-navy/60">{f.privacy}</p>
+        <button type="submit" disabled={status === "sending"} className="inline-flex items-center gap-2 self-end text-[15px] font-light text-navy hover:text-brand hover:underline disabled:opacity-60">
           {status === "sending" ? (
             <>
               <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -104,7 +103,6 @@ export default function ContactForm({ t, locale }: { t: Dictionary; locale: Loca
           ) : (
             <>
               {f.submit}
-              <Send className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </button>

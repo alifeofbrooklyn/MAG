@@ -56,7 +56,7 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
   return (
     <div id="products">
       <div className="bg-navy px-5 py-6 sm:px-8 lg:px-10">
-        <h1 className="text-2xl font-light tracking-[0.03em] text-white">Highlighted Projects</h1>
+        <h1 className="pa-h2 text-white">Highlighted Projects</h1>
       </div>
 
       <nav aria-label="Project categories" className="bg-navy-900 px-4 py-6">
@@ -66,7 +66,7 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
             const on = k === cat;
             return (
               <li key={k}>
-                <button type="button" onClick={() => setCat(k)} aria-pressed={on} className="group flex w-[88px] flex-col items-center gap-2 text-center">
+                <button type="button" onClick={() => setCat(k)} aria-pressed={on} className="group flex w-[110px] flex-col items-center gap-2 text-center">
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
                       on ? "bg-white text-brand" : "bg-brand text-white group-hover:bg-brand-dark"
@@ -74,7 +74,7 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
                   >
                     <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <span className={`text-[0.72rem] leading-tight ${on ? "font-semibold text-white" : "font-light text-white/70"}`}>{label(k)}</span>
+                  <span className={`text-[14px] font-light leading-[1.3] ${on ? "text-white" : "text-white/60"}`}>{label(k)}</span>
                 </button>
               </li>
             );
@@ -85,7 +85,7 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
       <div className="relative h-[220px] overflow-hidden bg-navy sm:h-[260px]">
         {list[0] ? <Image key={list[0].image} src={list[0].image} alt="" fill sizes="100vw" className="object-cover opacity-60" /> : null}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-navy-900/30 to-navy-900/85" />
-        <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 text-right text-4xl font-extralight leading-tight tracking-[0.03em] text-white sm:right-12 sm:text-5xl">
+        <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">
           {label(cat)}
         </p>
       </div>
@@ -96,9 +96,9 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
             <div className="relative aspect-[4/3] overflow-hidden bg-tint">
               <Image src={p.image} alt={p.name} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
             </div>
-            <div className="text-[0.92rem] font-light leading-relaxed text-navy/80">
-              <h2 className="text-[1.6rem] font-light tracking-[0.02em] text-navy">{p.name}</h2>
-              <dl className="mt-3 space-y-0.5">
+            <div className="pa-text text-navy">
+              <h2 className="pa-h3 mb-[15px] text-navy">{p.name}</h2>
+              <dl>
                 {p.place ? (
                   <div>
                     <dt className="inline">Place : </dt>
@@ -110,8 +110,8 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
                   <dd className="inline">{p.info}</dd>
                 </div>
               </dl>
-              {p.detail ? <p className="mt-2">{p.detail}</p> : null}
-              {p.desc ? <p className="mt-3 line-clamp-4">{p.desc}</p> : null}
+              {p.detail ? <p className="mt-[15px]">{p.detail}</p> : null}
+              {p.desc ? <p className="mt-[15px] line-clamp-4">{p.desc}</p> : null}
             </div>
           </li>
         ))}
