@@ -434,13 +434,13 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
 .pa-h2       { font-weight: 300; font-size: 28px; line-height: 1;   letter-spacing: 1px; }   /* Highlighted Projects / ชื่อบริษัทหน้า Contact */
 .pa-h3       { font-weight: 300; font-size: 24px; line-height: 1.2; letter-spacing: 1px; }   /* ชื่อโครงการ */
 .pa-h4       { font-weight: 300; font-size: 20px; line-height: 1;   letter-spacing: 1px; margin-bottom: 15px; } /* หัวข้อในช่อง */
-.pa-quote    { font-weight: 100; font-size: 54px; line-height: 1.1; letter-spacing: 1px; }   /* คำคม */
+.pa-quote    { font-weight: 100; font-size: 44px; line-height: 1.15; letter-spacing: 1px; }   /* คำคม */
 .pa-text     { font-weight: 300; font-size: 14px; line-height: 1.45; }
 .pa-text p, .pa-text ul, .pa-text ol { margin-bottom: 15px; }
 .pa-text > :last-child { margin-bottom: 0; }
 @media (max-width: 639px) {
   .pa-title, .pa-title-lg { font-size: 34px; }
-  .pa-quote { font-size: 42px; }
+  .pa-quote { font-size: 34px; }
 }
 
 /* =========================================================

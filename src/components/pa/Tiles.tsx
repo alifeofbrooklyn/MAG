@@ -48,10 +48,10 @@ export function ImageTile({ src, alt, className = "", caption }: { src: string; 
 
 export function QuoteTile({ quote, className = "" }: { quote: string; className?: string }) {
   return (
-    <div className={`flex flex-col items-center justify-center bg-tint px-8 py-14 text-center ${className}`}>
-      <span aria-hidden="true" className="h-10 font-serif text-[96px] leading-[0.9] text-brand/35">&ldquo;</span>
-      <p className="pa-quote my-6 max-w-[11ch] text-navy">{quote}</p>
-      <span aria-hidden="true" className="h-10 font-serif text-[96px] leading-[0.9] text-brand/35">&rdquo;</span>
+    <div className={`reveal flex flex-col items-center justify-center bg-tint px-10 py-14 text-center ${className}`}>
+      <span aria-hidden="true" className="font-serif text-[110px] leading-[0.6] text-brand/35">&ldquo;</span>
+      <p className="pa-quote mt-6 max-w-md text-navy">{quote}</p>
+      <span aria-hidden="true" className="mt-10 font-serif text-[110px] leading-[0.3] text-brand/35">&rdquo;</span>
     </div>
   );
 }
