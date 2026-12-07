@@ -7,10 +7,11 @@ import { usePathname } from "next/navigation";
  * ตัวโหลดตอนเปลี่ยนหน้า — จุด 8 จุดไล่กันแบบ iOS (Dots Chase)
  * - กดลิงก์ไปหน้าอื่นในเว็บ → แสดงตัวโหลด
  * - หน้าใหม่พร้อมแล้ว (URL เปลี่ยน) → ค่อย ๆ จางหาย
+ * - เปิดเว็บ / รีเฟรชหน้า → แสดงตัวโหลดเต็มจอจนหน้าโหลดเสร็จ (ยกเว้นตอนมี Intro โลโก้)
  * - แสดงอย่างน้อย MIN_MS เพื่อไม่ให้กระพริบ
  * ปรับสี/ขนาดได้ที่ globals.css (หัวข้อ NAV LOADER)
  */
-const MIN_MS = 450;
+const MIN_MS = 600;
 
 export function DotsChase({ label }: { label?: string }) {
   return (
@@ -24,13 +25,34 @@ export function DotsChase({ label }: { label?: string }) {
 
 export default function NavLoader() {
   const pathname = usePathname();
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true); // เริ่มแสดงตั้งแต่โหลดหน้าแรก
+  const [first, setFirst] = useState(true);
   const shownAt = useRef(0);
+
+  // โหลดหน้าครั้งแรก: ซ่อนเมื่อรูปและไฟล์โหลดครบ (window load)
+  useEffect(() => {
+    if (document.documentElement.classList.contains("intro")) {
+      setShow(false);
+      setFirst(false);
+      return;
+    }
+    const start = performance.now();
+    const done = () => {
+      const wait = Math.max(0, MIN_MS - (performance.now() - start));
+      setTimeout(() => {
+        setShow(false);
+        setTimeout(() => setFirst(false), 400);
+      }, wait);
+    };
+    if (document.readyState === "complete") done();
+    else window.addEventListener("load", done, { once: true });
+    return () => window.removeEventListener("load", done);
+  }, []);
 
   // กดลิงก์ภายในเว็บที่พาไปหน้าอื่น → แสดงตัวโหลด
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const href = a.getAttribute("href");
@@ -40,8 +62,9 @@ export default function NavLoader() {
       shownAt.current = Date.now();
       setShow(true);
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // capture: ทำงานก่อน Next Link (ซึ่งเรียก preventDefault)
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   // URL เปลี่ยนแล้ว (หน้าใหม่แสดงผล) → ซ่อนตัวโหลด
@@ -61,7 +84,7 @@ export default function NavLoader() {
   }, [show]);
 
   return (
-    <div className="nav-loader" data-show={show} aria-hidden={!show}>
+    <div className="nav-loader" data-show={show} data-first={first} aria-hidden={!show}>
       <DotsChase />
     </div>
   );
