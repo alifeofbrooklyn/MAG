@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n";
 import PageShell from "@/components/layout/PageShell";
 import HomeBanner from "@/components/sections/HomeBanner";
-import IntroLoader from "@/components/motion/IntroLoader";
 import { ImageTile, TextTile, TileGrid } from "@/components/pa/Tiles";
 import { site } from "@/data/site";
 
@@ -42,7 +41,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </TextTile>
         <ImageTile src="/images/projects/mag-yannawa.webp" alt="Yannawa Residence" />
       </TileGrid>
-      <IntroLoader tagline={t.hero.tagline} />
     </PageShell>
   );
 }

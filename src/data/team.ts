@@ -292,5 +292,5 @@ export const team: Member[] = [
 export const teamList: { name: string; photo?: string }[] = [
   { name: "Sirichai Prasitsangaree" },
   { name: "Witsanu Baikasem" },
-  { name: "Name and Surname" },
+  { name: "Watcharasak Hirunroj" },
 ];

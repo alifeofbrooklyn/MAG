@@ -19,8 +19,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     CM: "We coordinate construction delivery on site, review progress against the programme, check the quality of work against the specifications, and coordinate completion and handover to the client.",
     QS: "We prepare the budget and cost plan, measure quantities and review costs, support tendering and commercial matters, and review variations through to the final account.",
   };
-  const Service = ({ s }: { s: typeof pm }) => (
-    <TextTile title={s.title}>
+  const Service = ({ s, className = "" }: { s: typeof pm; className?: string }) => (
+    <TextTile title={s.title} className={className}>
       <p>{s.lead}</p>
       <p>{prose[s.key]}</p>
     </TextTile>
@@ -39,8 +39,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
         <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" />
         <Service s={qs} />
-        <ImageTile src="/images/projects/mag-vista.webp" alt="Vista Hotel" />
+        <ImageTile src="/images/projects/mag-vista-naklua.webp" alt="Vista Hotel (Naklua)" />
 
+        {/* มือถือ: CM มาก่อน A coordinated approach / จอกลางขึ้นไป: A coordinated approach อยู่ซ้าย CM อยู่กลาง */}
+        <Service s={cm} className="md:order-1" />
         <TextTile title={t.process.title}>
           <div className="max-w-[62ch] space-y-[15px] text-[15px] leading-[1.6]">
             <p>{t.process.intro}</p>
@@ -51,8 +53,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
         </TextTile>
-        <Service s={cm} />
-        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" />
+        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" className="md:order-2" />
       </TileGrid>
     </PageShell>
   );

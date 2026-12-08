@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 };
 
 /** สคริปต์เล็กๆ ที่รันก่อนแสดงผล (เว็บใช้โหมดสว่างอย่างเดียว ไม่มีโหมดมืด) */
-const themeScript = `(function(){document.documentElement.classList.remove('no-js');try{if(/^\\/(th|en)\\/?$/.test(location.pathname)&&!sessionStorage.getItem('mag-intro'))document.documentElement.classList.add('intro');}catch(e){}})();`;
+const themeScript = `(function(){document.documentElement.classList.remove('no-js');})();`;
 
 export default async function LocaleLayout({
   children,

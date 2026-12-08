@@ -62,7 +62,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
                     href={pageHref(locale, l.id)}
                     onClick={() => setOpen(false)}
                     aria-current={active === l.id ? "page" : undefined}
-                    className={`block px-3 py-2 text-center text-[13px] text-navy ${active === l.id ? "font-bold" : "font-light"}`}
+                    className={`block px-3 py-2 text-center text-[13px] ${active === l.id ? "bg-sky-soft font-normal text-brand" : "font-light text-navy/80"}`}
                   >
                     {l.label}
                   </Link>
