@@ -55,11 +55,11 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
 
   return (
     <div id="products">
-      <div className="bg-navy px-5 py-6 sm:px-8 lg:px-10">
+      <div className="bg-brand-dark px-5 py-6 sm:px-8 lg:px-10">
         <h1 className="pa-h2 text-white">Highlighted Projects</h1>
       </div>
 
-      <nav aria-label="Project categories" className="bg-navy-900 px-4 py-6">
+      <nav aria-label="Project categories" className="bg-brand px-4 py-6">
         <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-4 gap-y-5 sm:gap-x-8">
           {cats.map((k) => {
             const Icon = ICONS[k] ?? Building;
@@ -69,12 +69,12 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
                 <button type="button" onClick={() => setCat(k)} aria-pressed={on} className="group flex w-[110px] flex-col items-center gap-2 text-center">
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
-                      on ? "bg-white text-brand" : "bg-brand text-white group-hover:bg-brand-dark"
+                      on ? "bg-white text-brand" : "bg-white/15 text-white group-hover:bg-white/25"
                     }`}
                   >
                     <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
                   </span>
-                  <span className={`text-[14px] font-light leading-[1.3] ${on ? "text-white" : "text-white/60"}`}>{label(k)}</span>
+                  <span className={`text-[14px] font-light leading-[1.3] ${on ? "text-white" : "text-white/75"}`}>{label(k)}</span>
                 </button>
               </li>
             );
@@ -82,9 +82,9 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
         </ul>
       </nav>
 
-      <div className="relative h-[220px] overflow-hidden bg-navy sm:h-[260px]">
-        {list[0] ? <Image key={list[0].image} src={list[0].image} alt="" fill sizes="100vw" className="object-cover opacity-60" /> : null}
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-navy-900/30 to-navy-900/85" />
+      <div className="relative h-[220px] overflow-hidden bg-brand-dark sm:h-[260px]">
+        {list[0] ? <Image key={list[0].image} src={list[0].image} alt="" fill sizes="100vw" className="object-cover opacity-75" /> : null}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-dark/25 to-brand-dark/75" />
         <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">
           {label(cat)}
         </p>

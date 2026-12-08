@@ -151,22 +151,15 @@ export const projects: Project[] = [
   },
   {
     category: "hotel",
-    image: img("mag-akara.webp"),
-    name: t("AKARA HOTEL (นาเกลือ)", "AKARA HOTEL (Naklua)"),
+    image: img("mag-vista-naklua.webp"),
+    name: t("Vista Hotel (นาเกลือ)", "Vista Hotel (Naklua)"),
     location: t("นาเกลือ จ.ชลบุรี", "Naklua, Chonburi"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน กันยายน 2563", "From our Facebook page: progress update, September 2020"),
     services: ALL,
   },
   {
-    category: "hotel",
-    image: img("mag-vista.webp"),
-    name: t("Vista Hotel", "Vista Hotel"),
-    location: t("พัทยา จ.ชลบุรี", "Pattaya, Chonburi"),
-    services: ALL,
-  },
-  {
     category: "commercial",
-    image: img("mag-harn.webp"),
+    image: "/images/products/harn.webp",
     name: t("Harn Office Building", "Harn Office Building"),
     detail: t("อาคารสำนักงาน (DGNB)", "Office building (DGNB)"),
     note: t(
@@ -178,14 +171,14 @@ export const projects: Project[] = [
   },
   {
     category: "commercial",
-    image: img("mag-volvo.webp"),
+    image: "/images/products/volvo.webp",
     name: t("Volvo Showroom", "Volvo Showroom"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม – ตุลาคม 2561", "From our Facebook page: progress updates, August – October 2018"),
     services: ALL,
   },
   {
     category: "commercial",
-    image: img("mag-vadini.webp"),
+    image: "/images/products/vadini.webp",
     name: t("VADINI Showroom", "VADINI Showroom"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม 2561 – กุมภาพันธ์ 2562", "From our Facebook page: progress updates, August 2018 – February 2019"),
     services: ALL,
