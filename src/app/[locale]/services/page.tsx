@@ -28,18 +28,18 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <PageShell t={t} locale={locale}>
-      <PageBanner src="/images/products/hero-volvo.webp" alt="" title={pageTitle(t, "services")} />
+      <PageBanner src="/images/site/work-01.webp" alt="" title={pageTitle(t, "services")} />
       <TileGrid>
-        <ImageTile src="/images/products/hero-openplan.webp" alt="Interior project" />
-        <ImageTile src="/images/projects/mag-kene.webp" alt="Kene Hotel Bangkok" />
+        <ImageTile src="/images/site/work-02.webp" alt="Construction site – beach pavilion" />
+        <ImageTile src="/images/site/work-03.webp" alt="Night concrete works" />
         <QuoteTile quote={t.hero.tagline} className="lg:row-span-2" />
 
         <Service s={pm} />
-        <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" />
+        <ImageTile src="/images/site/work-04.webp" alt="Pool structure reinforcement" />
 
-        <ImageTile src="/images/projects/mag-suradet.webp" alt="Residential project" />
+        <ImageTile src="/images/site/work-05.webp" alt="Beachfront structure works" />
         <Service s={qs} />
-        <ImageTile src="/images/projects/mag-vista-naklua.webp" alt="Vista Hotel (Naklua)" />
+        <ImageTile src="/images/site/work-07.webp" alt="Bored pile works" />
 
         {/* มือถือ: CM มาก่อน A coordinated approach / จอกลางขึ้นไป: A coordinated approach อยู่ซ้าย CM อยู่กลาง */}
         <Service s={cm} className="md:order-1" />
@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             </p>
           </div>
         </TextTile>
-        <ImageTile src="/images/projects/mag-philo.webp" alt="Philo" className="md:order-2" />
+        <ImageTile src="/images/site/work-06.webp" alt="Excavation and drainage works" className="md:order-2" />
       </TileGrid>
     </PageShell>
   );
