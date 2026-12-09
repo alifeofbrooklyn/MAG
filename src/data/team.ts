@@ -290,7 +290,7 @@ export const team: Member[] = [
  * photo: ใส่ path รูปได้ เช่น "/images/team/sirichai.jpg" (ไม่ใส่ = แสดงอักษรย่อ)
  */
 export const teamList: { name: string; photo?: string }[] = [
-  { name: "Sirichai Prasitsangaree" },
+  { name: "Sirichai Prasitsangaree", photo: "/images/team/sirichai.webp" },
   { name: "Witsanu Baikasem" },
   { name: "Watcharasak Hirunroj" },
 ];

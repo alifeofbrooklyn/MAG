@@ -41,7 +41,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
       {/* ===== มือถือ / แท็บเล็ต (แบบ projectsasia): โลโก้กลาง + ปุ่ม Menu กลาง + รายการเมนูลงมา ===== */}
       <div className="flex flex-col items-center px-5 pb-6 pt-7 lg:hidden">
         <Link href={pageHref(locale, "home")} aria-label="MAG CONSULTANT — Home">
-          <Image src="/images/logo-white.png" alt="MAG CONSULTANT CO., LTD." width={150} height={78} priority className="h-[60px] w-auto" />
+          <Image src="/images/logo-mag.webp" alt="MAG CONSULTANT CO., LTD." width={600} height={350} priority className="h-[60px] w-auto" />
         </Link>
         <div className="relative mt-6 w-[200px]">
           <button
@@ -76,7 +76,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
       {/* ===== จอคอม: โลโก้ซ้าย เมนูขวา คั่นด้วยเส้น ===== */}
       <div className="hidden h-[72px] items-stretch justify-between pl-8 lg:flex">
         <Link href={pageHref(locale, "home")} className="flex items-center" aria-label="MAG CONSULTANT — Home">
-          <Image src="/images/logo-white.png" alt="MAG CONSULTANT CO., LTD." width={120} height={62} priority className="h-11 w-auto" />
+          <Image src="/images/logo-mag.webp" alt="MAG CONSULTANT CO., LTD." width={600} height={350} priority className="h-12 w-auto" />
         </Link>
         <nav aria-label="Main">
           <ul className="flex h-full">

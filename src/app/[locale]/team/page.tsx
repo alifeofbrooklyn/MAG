@@ -35,7 +35,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
         {teamList.map((m) => (
           <figure key={m.name} className="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-brand to-navy-900">
             {m.photo ? (
-              <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+              <Image src={m.photo} alt={m.name} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover object-[50%_25%]" />
             ) : (
               <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-[64px] font-thin tracking-[2px] text-white/85">
                 {initials(m.name)}
