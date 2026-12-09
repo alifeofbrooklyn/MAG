@@ -28,14 +28,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <PageShell t={t} locale={locale}>
-      <PageBanner src="/images/site/work-01.webp" alt="" title={pageTitle(t, "services")} />
+      <PageBanner src="/images/site/work-04.webp" alt="" title={pageTitle(t, "services")} />
       <TileGrid>
         <ImageTile src="/images/site/work-02.webp" alt="Construction site – beach pavilion" />
         <ImageTile src="/images/site/work-03.webp" alt="Night concrete works" />
         <QuoteTile quote={t.hero.tagline} className="lg:row-span-2" />
 
         <Service s={pm} />
-        <ImageTile src="/images/site/work-04.webp" alt="Pool structure reinforcement" />
+        <ImageTile src="/images/site/work-01.webp" alt="High-rise reinforcement works" />
 
         <ImageTile src="/images/site/work-05.webp" alt="Beachfront structure works" />
         <Service s={qs} />

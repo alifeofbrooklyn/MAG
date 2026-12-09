@@ -10,3 +10,5 @@ out
 MAG-images-upscale/
 Claude outputs/
 *.zip
+public/**/upscayl_*/
+public/images/*-4k.png
