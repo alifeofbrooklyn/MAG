@@ -20,9 +20,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <PageBanner src="/images/products/hero-kene.webp" alt="" tall />
       <div className="grid lg:grid-cols-2">
         <div className="grid grid-cols-2 grid-rows-2">
-          <ImageTile src="/images/projects/mag-vista-naklua.webp" alt="Vista Hotel (Naklua)" caption="Vista Hotel (Naklua)" className="row-span-2" />
-          <ImageTile src="/images/projects/mag-ratchawong.webp" alt="The Ratchawong Hotel" caption="The Ratchawong Hotel" />
-          <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" caption="Setthasiri Pattanakarn Clubhouse" />
+          <ImageTile src="/images/projects/mag-vista-naklua.webp" alt="Vista Hotel (Naklua)" className="row-span-2" />
+          <ImageTile src="/images/projects/mag-ratchawong.webp" alt="The Ratchawong Hotel" />
+          <ImageTile src="/images/projects/mag-setthasiri.webp" alt="Setthasiri Pattanakarn Clubhouse" />
         </div>
         <div className="bg-tint px-6 py-12 sm:px-10 lg:px-14">
           <h1 className="pa-h2 mb-[15px] text-navy">{site.name}</h1>
