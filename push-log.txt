@@ -3,3 +3,14 @@
  M push-mag.bat
  M src/data/team.ts
 ?? public/images/team/watcharasak.webp
+warning: in the working copy of 'push-log.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/team.ts', LF will be replaced by CRLF the next time Git touches it
+[main c28fa31] Update website
+ 4 files changed, 18 insertions(+), 50 deletions(-)
+ create mode 100644 public/images/team/watcharasak.webp
+To https://github.com/alifeofbrooklyn/MAG.git
+   e63622b..c28fa31  main -> main
+EXIT 0 
+c28fa31 Update website
+e63622b Remove contact image captions
+500da92 What We Do upscaled photos
