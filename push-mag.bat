@@ -7,21 +7,17 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+set "MSG=%~1"
+if "%MSG%"=="" set "MSG=Update website"
 
+echo ==== %date% %time% ==== > push-log.txt
+git status --short >> push-log.txt 2>&1
+git add -A >> push-log.txt 2>&1
+git commit -m "%MSG%" >> push-log.txt 2>&1
+git push origin main >> push-log.txt 2>&1
+echo EXIT %errorlevel% >> push-log.txt
+git log --oneline -3 >> push-log.txt 2>&1
+type push-log.txt
 echo.
-echo === ไฟล์ที่เปลี่ยน ===
-git status --short
-echo.
-
-git add -A
-git commit -m "Multi-page site, page loader, English only, new navbar, Management Team page, PMS 300 colour"
-git push origin main
-
-echo.
-if errorlevel 1 (
-  echo *** push ไม่สำเร็จ - ถ่ายภาพหน้าจอนี้ส่งมาได้เลย ***
-) else (
-  echo *** push สำเร็จ - รอ Vercel deploy ประมาณ 1-2 นาที ***
-)
-echo.
-pause
+echo เสร็จแล้ว - ปิดหน้าต่างนี้ได้เลย
+timeout /t 15

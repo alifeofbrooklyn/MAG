@@ -1,33 +1,5 @@
-==== Thu 11/19/2026 20:12:47.70 ==== 
- D "Claude outputs/preview-hero.png"
- D "Claude outputs/preview-lightbox-marquee.png"
- D "Claude outputs/projects-preview.png"
- D docs/MAG-Website-Project-Documentation.pdf
- M src/app/[locale]/team/page.tsx
- M src/components/layout/Footer.tsx
- M src/components/layout/Header.tsx
- M src/components/motion/IntroLoader.tsx
- M src/components/ui/Logo.tsx
- D src/data/team.ts
-?? push-log.txt
-?? push-mag.bat
-warning: in the working copy of 'src/app/[locale]/team/page.tsx', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'src/components/layout/Footer.tsx', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'src/components/layout/Header.tsx', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'src/components/motion/IntroLoader.tsx', LF will be replaced by CRLF the next time Git touches it
-warning: in the working copy of 'src/components/ui/Logo.tsx', LF will be replaced by CRLF the next time Git touches it
-[main 6d37eca] Remove executive team page, show desktop nav from 1024px (MacBook), liquid logo animation (Safari compatible)
- 6 files changed, 131 insertions(+), 437 deletions(-)
- delete mode 100644 src/data/team.ts
-To https://github.com/alifeofbrooklyn/MAG.git
-   13e1129..6d37eca  main -> main
-EXIT 0 
-6d37eca Remove executive team page, show desktop nav from 1024px (MacBook), liquid logo animation (Safari compatible)
-13e1129 Update map, hero slides 4K, intro, project gallery, team page
-0afe608 Update map, hero slides 4K, intro, project gallery, team page
- D "Claude outputs/preview-hero.png"
- D "Claude outputs/preview-lightbox-marquee.png"
- D "Claude outputs/projects-preview.png"
- D docs/MAG-Website-Project-Documentation.pdf
-?? push-log.txt
-?? push-mag.bat
+==== Thu 12/10/2026 14:50:58.47 ==== 
+ M push-log.txt
+ M push-mag.bat
+ M src/data/team.ts
+?? public/images/team/watcharasak.webp
