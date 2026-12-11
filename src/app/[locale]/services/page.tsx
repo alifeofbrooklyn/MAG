@@ -61,8 +61,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <div key={s.key}>
                 <h2 className="pa-h4 text-navy">{s.title}</h2>
                 <div className="pa-text text-navy">
-                  <p className="font-normal">{copy[s.key].lead}</p>
-                  <p>{copy[s.key].body}</p>
+                  {/* ประโยคสรุป + รายละเอียด อยู่ย่อหน้าเดียวกัน */}
+                  <p>
+                    <span className="font-normal">{copy[s.key].lead}</span> {copy[s.key].body}
+                  </p>
                 </div>
               </div>
             ))}
