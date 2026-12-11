@@ -31,15 +31,16 @@ export const sectionIds = {
 
 /**
  * หน้าต่าง ๆ ของเว็บไซต์ (แยกหน้าชัดเจน แทนการเลื่อนในหน้าเดียว)
- * key → path ต่อท้าย /th หรือ /en  เช่น about → /th/about
+ * key → URL ที่แสดงต่อท้าย /en ให้ตรงกับชื่อหน้าในเมนู เช่น about → /en/who-we-are
+ * (โฟลเดอร์โค้ดยังเป็นชื่อเดิม — next.config.ts แปลง URL ใหม่ไปหาโฟลเดอร์ และพา URL เก่าไป URL ใหม่)
  */
 export const pages = {
   home: "",
-  about: "about",
-  services: "services",
-  team: "team",
-  projects: "projects",
-  contact: "contact",
+  about: "who-we-are",
+  services: "what-we-do",
+  team: "the-management-team",
+  projects: "experience",
+  contact: "contact-us",
 } as const;
 export type PageKey = keyof typeof pages;
 

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
-import { pageHref, type PageKey } from "@/data/site";
+import { pageHref, pages, type PageKey } from "@/data/site";
 
 /**
  * Header แบบ projectsasia.co.th
@@ -17,7 +17,10 @@ import { pageHref, type PageKey } from "@/data/site";
 export default function Header({ t, locale }: { t: Dictionary; locale: Locale; home?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || `/${locale}`;
-  const active = pathname.split("/")[2] || "home";
+  // หา key ของหน้าที่เปิดอยู่จาก URL (เช่น /en/who-we-are → about)
+  const seg = pathname.split("/")[2] || "";
+  // (บางครั้ง Next คืนชื่อโฟลเดอร์เดิม เช่น /en/services จึงเทียบทั้ง URL ใหม่และชื่อ key)
+  const active = (Object.keys(pages) as PageKey[]).find((k) => k !== "home" && (pages[k] === seg || k === seg)) ?? "home";
 
   // เมนูหลัก — เพิ่ม/ลบ/สลับลำดับได้ที่นี่ (key ตรงกับ pages ใน src/data/site.ts)
   const items: { id: PageKey; label: string }[] = [

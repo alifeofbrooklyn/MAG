@@ -7,7 +7,7 @@ import { pageMetadata, pageTitle } from "@/lib/pageMeta";
 
 export const generateMetadata = ({ params }: { params: Promise<{ locale: string }> }) => pageMetadata(params, "services");
 
-/** What We Do — แบนเนอร์ + ประวัติบริษัท / พันธกิจ / นโยบายคุณภาพ / บริการ PM · CM · QS / แนวทางการทำงาน */
+/** What We Do — แบนเนอร์ + ประวัติบริษัท / คำคม / บริการ PM · QS · CM สลับกับรูป */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <PageShell t={t} locale={locale}>
       <PageBanner src="/images/site/work-04.webp" alt="" title={pageTitle(t, "services")} />
       <TileGrid>
-        {/* แถว 1: ประวัติบริษัท (กว้าง 2 ช่อง) + คำคม (สูง 2 แถว) */}
+        {/* แถว 1: ประวัติบริษัท (กว้าง 2 ช่อง) + รูป */}
         <TextTile title="Company History" className="md:col-span-2">
           <p>
             MAG CONSULTANT (MAG) is one of the expert Project Management Companies in Thailand and a specialist in all kinds of
@@ -38,23 +38,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             expertise and assistance during the entire development process, from initial concept to final close-out, and beyond.
           </p>
         </TextTile>
-        <QuoteTile quote={t.hero.tagline} className="lg:row-span-2" />
+        <ImageTile src="/images/site/work-02.webp" alt="Construction site – beach pavilion" />
 
-        {/* แถว 2: พันธกิจ + นโยบายคุณภาพ */}
-        <TextTile title="Mission">
-          <p className="font-normal">Manage to Achieve Goal</p>
-          <p>
-            Our responsibility is to Manage and develop an appropriate method to Achieve the project Goal which are completion on
-            time, within budget and to the specified quality.
-          </p>
-        </TextTile>
-        <TextTile title="Quality Policy">
-          <p>
-            &ldquo;We aim to create a quality, professional service. With international standards Focus on developing the knowledge
-            of the personnel to be effective in order to meet all the needs of customers. And achieve maximum satisfaction on the
-            basis of continuous efficiency improvements&rdquo;
-          </p>
-        </TextTile>
+        {/* แถว 2: รูป / คำคม / รูป */}
+        <ImageTile src="/images/site/work-03.webp" alt="Night concrete works" />
+        <QuoteTile quote={t.hero.tagline} />
+        <ImageTile src="/images/site/work-01.webp" alt="High-rise reinforcement works" />
 
         {/* แถว 3: บริการ PM · QS · CM รวมอยู่ในช่องเดียว (กว้างเต็มแถว) */}
         <div className="reveal bg-tint px-5 py-8 sm:p-8 sm:pt-10 md:col-span-2 lg:col-span-3">
@@ -71,15 +60,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
 
-        {/* แถว 4: แนวทางการทำงาน (กว้าง 2 ช่อง) + รูป 1 รูป */}
-        <TextTile title={t.process.title} className="md:col-span-2">
-          <p>{t.process.intro}</p>
-          <p>
-            We start by defining goals, scope, budget and programme with the client from day one. We then coordinate designers,
-            consultants and stakeholders around one clear plan, and track progress against the programme to keep the project on
-            course. Finally, we manage completion, handover and close-out so that nothing is left behind.
-          </p>
-        </TextTile>
+        {/* แถว 4: รูป 3 รูป */}
+        <ImageTile src="/images/site/work-05.webp" alt="Beachfront structure works" />
+        <ImageTile src="/images/site/work-07.webp" alt="Bored pile works" />
         <ImageTile src="/images/site/work-06.webp" alt="Excavation and drainage works" className="md:col-span-2 lg:col-span-1" />
       </TileGrid>
     </PageShell>
