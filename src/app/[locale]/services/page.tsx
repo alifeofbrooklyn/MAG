@@ -13,11 +13,20 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const [pm, cm, qs] = t.serviceDetail.tabs;
-  // คำอธิบายบริการแบบบทความ (ข้อมูลเดียวกับรายการเดิม)
-  const prose: Record<string, string> = {
-    PM: "We set the project objectives and plan together with the client, coordinate the design team and all stakeholders, review the programme and progress throughout the development, and coordinate the project close-out.",
-    CM: "We coordinate construction delivery on site, review progress against the programme, check the quality of work against the specifications, and coordinate completion and handover to the client.",
-    QS: "We prepare the budget and cost plan, measure quantities and review costs, support tendering and commercial matters, and review variations through to the final account.",
+  // คำอธิบายบริการ: ประโยคสรุปสั้น 1 บรรทัด + รายละเอียด 1 ย่อหน้า (โครงสร้างเดียวกันทั้ง 3 บริการ)
+  const copy: Record<string, { lead: string; body: string }> = {
+    PM: {
+      lead: "Leading the project from concept to close-out.",
+      body: "We define the objectives, scope, budget and programme with the client, lead the design team and all stakeholders, and monitor progress at every stage through to completion and close-out.",
+    },
+    QS: {
+      lead: "Controlling cost from budget to final account.",
+      body: "We prepare the budget and cost plan, measure quantities, manage tendering and contracts, and assess variations to keep the project within budget through to the final account.",
+    },
+    CM: {
+      lead: "Delivering quality work on site, on time.",
+      body: "We manage construction on site, monitor progress against the programme, inspect work against the specifications, and oversee completion and handover to the client.",
+    },
   };
 
   return (
@@ -52,8 +61,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <div key={s.key}>
                 <h2 className="pa-h4 text-navy">{s.title}</h2>
                 <div className="pa-text text-navy">
-                  <p>{s.lead}</p>
-                  <p>{prose[s.key]}</p>
+                  <p className="font-normal">{copy[s.key].lead}</p>
+                  <p>{copy[s.key].body}</p>
                 </div>
               </div>
             ))}
