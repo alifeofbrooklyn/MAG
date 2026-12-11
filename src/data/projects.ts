@@ -79,7 +79,7 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: img("mag-oblique.webp"),
-    name: t("OBLIQUE RESIDENCE", "OBLIQUE RESIDENCE"),
+    name: t("Oblique Residence", "Oblique Residence"),
     location: t("ต.บางม่วง อ.บางใหญ่ จ.นนทบุรี", "Bang Muang, Bang Yai, Nonthaburi"),
     detail: t("โรงแรม สูง 7 ชั้น จำนวน 78 ห้อง", "7-storey hotel, 78 rooms"),
     description: t(
