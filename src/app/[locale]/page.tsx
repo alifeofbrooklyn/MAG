@@ -16,6 +16,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageShell t={t} locale={locale}>
+      {/* หัวข้อหลักของหน้า (ซ่อนจากสายตา แต่ Google และโปรแกรมอ่านหน้าจอใช้) */}
+      <h1 className="sr-only">{site.name} — Project Management, Construction Management &amp; Quantity Surveying</h1>
       <HomeBanner alt={`${site.name} — Design & Project Consultant`} />
       <TileGrid>
         <TextTile title={site.shortName}>

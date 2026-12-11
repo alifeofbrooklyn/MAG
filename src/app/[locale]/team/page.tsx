@@ -2,7 +2,6 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/i18n";
 import PageShell from "@/components/layout/PageShell";
-import PageBanner from "@/components/pa/PageBanner";
 import { pageMetadata, pageTitle } from "@/lib/pageMeta";
 import { teamList } from "@/data/team";
 
@@ -17,7 +16,7 @@ const initials = (name: string) =>
     .toUpperCase();
 
 /**
- * The Management Team — รูปใหญ่ด้านบน + ช่องชื่อหน้า + การ์ดรายชื่อ (แสดงแค่ชื่อ)
+ * The Management Team — รูปทีมผู้บริหารใหญ่ด้านบน + ช่องชื่อหน้า + การ์ดรายชื่อ (แสดงแค่ชื่อ)
  * แก้รายชื่อ / ใส่รูปที่ teamList ใน src/data/team.ts
  */
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -27,7 +26,17 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
 
   return (
     <PageShell t={t} locale={locale}>
-      <PageBanner src="/images/service.webp" alt="MAG CONSULTANT team meeting" tall />
+      {/* รูปหลักทีมผู้บริหาร — เต็มความกว้าง มือถือแสดงทั้งรูป / จอใหญ่ครอปเป็นภาพกว้าง */}
+      <figure className="relative aspect-[16/9] w-full overflow-hidden bg-navy lg:aspect-[21/9]">
+        <Image
+          src="/images/team/management-team.webp"
+          alt="MAG CONSULTANT management team"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[50%_25%]"
+        />
+      </figure>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <div className="reveal flex flex-col justify-center bg-tint px-8 py-14 sm:col-span-2 lg:col-span-1 lg:px-10">
           <h1 className="pa-title-lg text-navy">{pageTitle(t, "team")}</h1>

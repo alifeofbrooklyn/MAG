@@ -1,4 +1,15 @@
-==== Fri 12/11/2026 18:43:55.21 ==== 
+==== Fri 12/11/2026 20:14:59.02 ==== 
+ M .env.example
+ M public/images/team/sirichai.png
+ M public/images/team/watcharasak.png
+ M public/images/team/witsanu.png
  M push-log.txt
+ M src/app/[locale]/layout.tsx
+ M src/app/[locale]/page.tsx
  M src/app/[locale]/services/page.tsx
-?? src/components/layout/Header-1.tsx
+ M src/app/[locale]/team/page.tsx
+ M src/components/layout/Header-1.tsx
+ M src/components/layout/Header.tsx
+ M src/lib/pageMeta.ts
+?? public/images/team/management-team.webp
+?? src/app/icon.png

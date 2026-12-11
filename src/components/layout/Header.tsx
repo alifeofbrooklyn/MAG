@@ -52,7 +52,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="flex h-9 w-full items-center border border-white/50 bg-white/15 px-2.5 text-[15px] font-light text-white"
+            className="flex h-9 w-full items-center bg-white/15 px-2.5 text-[15px] font-light text-white"
           >
             {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
             <span className="flex-1 pr-6 text-center">{t.nav.menu}</span>

@@ -25,6 +25,6 @@ export async function pageMetadata(params: Promise<{ locale: string }>, key: Pag
   return {
     title,
     alternates: { canonical: `/${locale}${p}` },
-    openGraph: { title, url: `${site.url}/${locale}${p}` },
+    openGraph: { title, url: `${site.url}/${locale}${p}`, siteName: site.name, type: "website", images: ["/images/home-banner.jpg"] },
   };
 }

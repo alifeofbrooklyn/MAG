@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: t.meta.title,
       description: t.meta.description,
       locale: (locale as string) === "th" ? "th_TH" : "en_US",
+      images: ["/images/home-banner.jpg"],
     },
-    icons: { icon: "/images/logo.webp" },
   };
 }
 
