@@ -61,7 +61,9 @@ async function askGemini(key: string, msgs: Msg[]) {
     const body = (await res.text()).slice(0, 300);
     console.error(`[chat] gemini ${model} ${res.status}: ${body}`);
     lastErr = `gemini:${model}:${res.status}`;
-    if (res.status !== 404) break; // 400 คีย์ผิด / 403 ไม่มีสิทธิ์ / 429 โควตาหมด → ลองรุ่นอื่นก็ไม่ช่วย
+    // 400/401/403 = คีย์ผิดหรือไม่มีสิทธิ์ → ลองรุ่นอื่นก็ไม่ช่วย
+    // 404 รุ่นไม่มีแล้ว / 429 โควตารุ่นนี้เต็ม / 500, 503 เซิร์ฟเวอร์ Google ไม่ว่าง → ลองรุ่นถัดไป
+    if ([400, 401, 403].includes(res.status)) break;
   }
   throw new AiError(lastErr);
 }
