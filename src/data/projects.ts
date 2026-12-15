@@ -66,7 +66,7 @@ export const projects: Project[] = [
   {
     category: "hotel",
     image: img("mag-kene.webp"),
-    name: t("Kene Hotel Bangkok", "Kene Hotel Bangkok"),
+    name: t("Away Bangkok Riverside Kene", "Away Bangkok Riverside Kene"),
     location: t("กรุงเทพฯ", "Bangkok"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตงานรื้อถอน (Demolition Stage) กันยายน 2561", "From our Facebook page: demolition stage update, September 2018"),
     services: ALL,
@@ -74,7 +74,7 @@ export const projects: Project[] = [
   {
     category: "hotel",
     image: img("mag-ratchawong.webp"),
-    name: t("เดอะ ราชวงศ์ โฮเทล", "The Ratchawong Hotel"),
+    name: t("Ratchawong Hotel", "Ratchawong Hotel"),
     location: t("ถนนทรงวาด กรุงเทพฯ", "Song Wat Road, Bangkok"),
     detail: t("โรงแรมริมแม่น้ำเจ้าพระยา ย่านทรงวาด-เยาวราช", "Riverside hotel in the Song Wat – Yaowarat district"),
     description: t(
@@ -91,21 +91,15 @@ export const projects: Project[] = [
   {
     category: "hotel",
     image: img("mag-vista-naklua.webp"),
-    name: t("Vista Hotel (นาเกลือ)", "Vista Hotel (Naklua)"),
+    name: t("Akara Pattaya", "Akara Pattaya"),
     location: t("นาเกลือ จ.ชลบุรี", "Naklua, Chonburi"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน กันยายน 2563", "From our Facebook page: progress update, September 2020"),
     services: ALL,
   },
   {
     category: "hotel",
-    image: "/images/products/vista-sukhumvit.webp",
-    name: t("Vista Hotel (สุขุมวิท)", "Vista Hotel (Sukhumvit)"),
-    services: [],
-  },
-  {
-    category: "hotel",
     image: img("mag-avani.webp"),
-    name: t("Avani Samui (Chaweng Beach Club)", "Avani Samui (Chaweng Beach Club)"),
+    name: t("Avani Samui", "Avani Samui"),
     location: t("หาดเฉวง เกาะสมุย", "Chaweng Beach, Koh Samui"),
     note: t("ข้อมูลจากเพจ Facebook: งานพื้นที่ส่วนกลาง เฟส 1 (Phase 1 Public Area)", "From our Facebook page: Phase 1 — public area"),
     services: ALL,
@@ -113,7 +107,7 @@ export const projects: Project[] = [
   {
     category: "hotel",
     image: PLACEHOLDER,
-    name: t("Four Seasons Hotel Bangkok", "Four Seasons Hotel Bangkok"),
+    name: t("Four Season Hotel (Bangkok)", "Four Season Hotel (Bangkok)"),
     services: [],
   },
   {
@@ -126,14 +120,14 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: img("mag-philo.webp"),
-    name: t("PHILO Ladprao 18", "PHILO Ladprao 18"),
+    name: t("Philo18", "Philo18"),
     location: t("ลาดพร้าว 18 กรุงเทพฯ", "Ladprao 18, Bangkok"),
     services: ALL,
   },
   {
     category: "residential",
     image: img("mag-plume.webp"),
-    name: t("Plume Townhome", "Plume Townhome"),
+    name: t("Plume Watcharapol", "Plume Watcharapol"),
     location: t("วัชรพล กรุงเทพฯ", "Watcharapol, Bangkok"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน มีนาคม – มิถุนายน 2562", "From our Facebook page: progress updates, March – June 2019"),
     services: ALL,
@@ -141,7 +135,7 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: img("mag-oblique.webp"),
-    name: t("Oblique Residence", "Oblique Residence"),
+    name: t("Oblique Apartment", "Oblique Apartment"),
     location: t("ต.บางม่วง อ.บางใหญ่ จ.นนทบุรี", "Bang Muang, Bang Yai, Nonthaburi"),
     detail: t("โรงแรม สูง 7 ชั้น จำนวน 78 ห้อง", "7-storey hotel, 78 rooms"),
     description: t(
@@ -160,7 +154,7 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: img("mag-suradet.webp"),
-    name: t("K.Suradet House", "K.Suradet House"),
+    name: t("Sathorn House", "Sathorn House"),
     location: t("ถนนสาทร กรุงเทพฯ", "Sathorn Road, Bangkok"),
     services: ALL,
   },
@@ -179,7 +173,7 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: img("mag-yannawa.webp"),
-    name: t("บ้านยานนาวา", "Yannawa Residence"),
+    name: t("Yannawa House", "Yannawa House"),
     location: t("ยานนาวา กรุงเทพฯ", "Yannawa, Bangkok"),
     detail: t("อาคารพักอาศัยสไตล์นีโอคลาสสิก", "Neoclassical-style residential building"),
     description: t(
@@ -203,7 +197,7 @@ export const projects: Project[] = [
   {
     category: "mixedUse",
     image: img("mag-baan100.webp"),
-    name: t("บ้าน 100 – ราชกรีฑาสโมสร (RBSC)", "Baan 100 – Royal Bangkok Sports Club"),
+    name: t("The Royal Bangkok Sports Club", "The Royal Bangkok Sports Club"),
     location: t("เลขที่ 1 ถ.อังรีดูนังต์ แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330", "1 Henri Dunant Road, Pathum Wan, Bangkok 10330"),
     detail: t("ปรับปรุงอาคารประวัติศาสตร์และก่อสร้างอาคารใหม่ — ร้านอาหาร คาเฟ่ บาร์ และสปา", "Historic renovation and new building — fine dining, café, bar and spa"),
     description: t(
@@ -225,7 +219,7 @@ export const projects: Project[] = [
   {
     category: "commercial",
     image: "/images/products/volvo.webp",
-    name: t("Volvo Showroom", "Volvo Showroom"),
+    name: t("Volvo", "Volvo"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม – ตุลาคม 2561", "From our Facebook page: progress updates, August – October 2018"),
     services: ALL,
   },
@@ -244,7 +238,7 @@ export const projects: Project[] = [
   {
     category: "commercial",
     image: "/images/products/vadini.webp",
-    name: t("VADINI Showroom", "VADINI Showroom"),
+    name: t("Valdini", "Valdini"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม 2561 – กุมภาพันธ์ 2562", "From our Facebook page: progress updates, August 2018 – February 2019"),
     services: ALL,
   },
@@ -257,7 +251,7 @@ export const projects: Project[] = [
   {
     category: "commercial",
     image: PLACEHOLDER,
-    name: t("Swensen's", "Swensen's"),
+    name: t("Swensen", "Swensen"),
     services: [],
   },
   {
@@ -281,7 +275,7 @@ export const projects: Project[] = [
   {
     category: "commercial",
     image: "/images/products/dplus-office.webp",
-    name: t("Dplus Office", "Dplus Office"),
+    name: t("Dplus office", "Dplus office"),
     services: [],
   },
   // ===== Factories and Warehouses =====
