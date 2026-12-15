@@ -1,5 +1,5 @@
-==== Tue 12/15/2026 10:57:06.28 ==== 
- M .gitignore
+==== Tue 12/15/2026 11:03:15.00 ==== 
  M push-log.txt
- M src/app/[locale]/page.tsx
-?? public/images/projects/mag-plume-4k.webp
+ M src/components/motion/ChatBot.tsx
+ M src/components/pa/Experience.tsx
+ M src/data/projects.ts

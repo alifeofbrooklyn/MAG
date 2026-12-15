@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Building, Building2, Factory, Home, Hotel, type LucideIcon } from "lucide-react";
+import { Building, Building2, Home, Hotel, type LucideIcon } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { projects, type ProjectCategory } from "@/data/projects";
 
@@ -17,7 +17,6 @@ const ICONS: Partial<Record<ProjectCategory, LucideIcon>> = {
   residential: Home,
   mixedUse: Building2,
   commercial: Building,
-  industrial: Factory,
 };
 
 const SERVICE: Record<string, string> = { pm: "Project Management", cm: "Construction Management", qs: "Quantity Surveying" };
@@ -78,34 +77,33 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
         <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">{label(cat)}</p>
       </div>
 
-      {/* รายการโครงการ: รูปใหญ่ซ้าย (~40%) / ข้อความขวา / เส้นคั่นเข้ม 2px */}
-      <ul className="mx-auto max-w-6xl px-5 sm:px-8">
+      {/* รายการโครงการ: รูปใหญ่ซ้าย (~40%) / ชื่อ+รายละเอียดอยู่กึ่งกลางแนวตั้ง / เส้นคั่นเข้ม 2px ยาวเกือบเต็มจอ */}
+      <ul className="px-5 sm:px-8 lg:px-10">
         {list.map((p) => (
-          <li
-            key={p.key}
-            className="grid gap-6 border-b-2 border-navy py-10 last:border-b-0 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-12"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden bg-tint md:aspect-[5/6]">
-              <Image src={p.image} alt={p.name} fill sizes="(min-width: 1152px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover" />
-            </div>
-            <div className="pa-text text-navy md:pt-2">
-              <h2 className="pa-h3 mb-[15px] text-navy">{p.name}</h2>
-              <dl>
-                {p.place ? (
-                  <div>
-                    <dt className="inline">Place : </dt>
-                    <dd className="inline">{p.place}</dd>
-                  </div>
-                ) : null}
-                {p.info ? (
-                  <div>
-                    <dt className="inline">Services : </dt>
-                    <dd className="inline">{p.info}</dd>
-                  </div>
-                ) : null}
-              </dl>
-              {p.detail ? <p className="mt-[15px]">{p.detail}</p> : null}
-              {p.desc ? <p className="mt-[15px]">{p.desc}</p> : null}
+          <li key={p.key} className="border-b-2 border-navy last:border-b-0">
+            <div className="mx-auto grid max-w-6xl gap-6 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-10 md:py-12">
+              <div className="relative aspect-[4/3] overflow-hidden bg-tint md:aspect-[5/6]">
+                <Image src={p.image} alt={p.name} fill sizes="(min-width: 1152px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover" />
+              </div>
+              <div className="pa-text text-navy">
+                <h2 className="pa-h3 mb-[15px] text-navy">{p.name}</h2>
+                <dl>
+                  {p.place ? (
+                    <div>
+                      <dt className="inline">Place : </dt>
+                      <dd className="inline">{p.place}</dd>
+                    </div>
+                  ) : null}
+                  {p.info ? (
+                    <div>
+                      <dt className="inline">Services : </dt>
+                      <dd className="inline">{p.info}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+                {p.detail ? <p className="mt-[15px]">{p.detail}</p> : null}
+                {p.desc ? <p className="mt-[15px]">{p.desc}</p> : null}
+              </div>
             </div>
           </li>
         ))}

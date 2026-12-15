@@ -231,12 +231,6 @@ export const projects: Project[] = [
     name: t("Dplus Office", "Dplus Office"),
     services: [],
   },
-  {
-    category: "industrial",
-    image: "/images/products/dplus-factory.webp",
-    name: t("Dplus Factory & Warehouse", "Dplus Factory & Warehouse"),
-    services: [],
-  },
 ];
 
 export const serviceShort: Record<ServiceKey, Text> = {
