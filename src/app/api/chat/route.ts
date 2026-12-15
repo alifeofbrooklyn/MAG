@@ -11,6 +11,7 @@ import { buildSystemPrompt } from "@/lib/chatKnowledge";
  * ถ้าไม่ได้ตั้งคีย์ไว้ แชตบอตจะตอบจากคำถามที่พบบ่อย (FAQ) แทน
  */
 export const runtime = "nodejs";
+export const maxDuration = 60; // วินาที — เผื่อเวลาให้ลองหลายรุ่นเมื่อ AI ไม่ว่าง
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -35,30 +36,40 @@ class AiError extends Error {
   }
 }
 
-// ลองรุ่น Gemini ตามลำดับ — ถ้ารุ่นไหนไม่มีแล้ว (404) จะลองรุ่นถัดไปให้อัตโนมัติ
-const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"];
+// ลองรุ่น Gemini ตามลำดับ (รุ่นเร็วก่อน) — ถ้ารุ่นไหนไม่ว่าง/ไม่มีแล้ว/ช้าเกิน จะลองรุ่นถัดไปให้อัตโนมัติ
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"];
+
+/** เรียก Gemini 1 ครั้ง — thinking: ปิดการ "คิดก่อนตอบ" ให้ตอบเร็วขึ้น (บางรุ่นไม่รองรับ จะลองใหม่แบบไม่ปิด) */
+function callGemini(key: string, model: string, msgs: Msg[], thinkingOff: boolean, timeout: number) {
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+      generationConfig: {
+        maxOutputTokens: 1024,
+        temperature: 0.3,
+        ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+      },
+    }),
+    signal: AbortSignal.timeout(timeout),
+  });
+}
 
 async function askGemini(key: string, msgs: Msg[]) {
   const models = process.env.CHAT_MODEL ? [process.env.CHAT_MODEL, ...GEMINI_MODELS] : GEMINI_MODELS;
   const tried: string[] = [];
   const start = Date.now();
   for (const model of models) {
-    // ใช้เวลารวมไม่เกิน ~35 วิ (กันหน้าเว็บรอนานเกินไป / Vercel ตัดการทำงาน)
-    const left = 35_000 - (Date.now() - start);
+    // ใช้เวลารวมไม่เกิน ~40 วิ / รุ่นละไม่เกิน 12 วิ
+    const left = 40_000 - (Date.now() - start);
     if (left < 4_000) break;
     let res: Response;
     try {
-      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-          // รุ่นใหม่ "คิด" ก่อนตอบและนับรวมในโควตาคำตอบ → เผื่อไว้ 2048 กันคำตอบถูกตัดกลางประโยค
-          generationConfig: { maxOutputTokens: 2048, temperature: 0.3 },
-        }),
-        signal: AbortSignal.timeout(Math.min(15_000, left)),
-      });
+      res = await callGemini(key, model, msgs, true, Math.min(12_000, left));
+      // รุ่นที่ไม่ให้ปิด thinking จะตอบ 400 → ลองรุ่นเดิมอีกครั้งแบบไม่ปิด
+      if (res.status === 400) res = await callGemini(key, model, msgs, false, Math.min(12_000, 40_000 - (Date.now() - start)));
     } catch {
       tried.push(`${model}:timeout`);
       continue;
@@ -76,9 +87,9 @@ async function askGemini(key: string, msgs: Msg[]) {
     const body = (await res.text()).slice(0, 300);
     console.error(`[chat] gemini ${model} ${res.status}: ${body}`);
     tried.push(`${model}:${res.status}`);
-    // 400/401/403 = คีย์ผิดหรือไม่มีสิทธิ์ → ลองรุ่นอื่นก็ไม่ช่วย
+    // 400 (ซ้ำ)/401/403 = คีย์ผิดหรือไม่มีสิทธิ์ → ลองรุ่นอื่นก็ไม่ช่วย
     // 404 รุ่นไม่มีแล้ว / 429 โควตารุ่นนี้เต็ม / 500, 503 เซิร์ฟเวอร์ Google ไม่ว่าง → ลองรุ่นถัดไป
-    if ([400, 401, 403].includes(res.status)) break;
+    if ([401, 403].includes(res.status) || (res.status === 400 && /API key/i.test(body))) break;
   }
   throw new AiError(`gemini ${tried.join(", ") || "no-attempt"}`);
 }
