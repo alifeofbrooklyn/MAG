@@ -12,3 +12,5 @@ Claude outputs/
 *.zip
 public/**/upscayl_*/
 public/images/*-4k.png
+# ไฟล์ต้นฉบับจาก Upscayl (ใหญ่มาก ห้ามขึ้น GitHub — แปลงเป็น .webp ก่อนใช้)
+*upscayl*.png

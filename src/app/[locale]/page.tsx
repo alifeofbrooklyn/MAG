@@ -26,7 +26,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p>{t.about.p3}</p>
         </TextTile>
         {/* รูปใหญ่ 1 รูป (กว้าง 2 ช่อง สูง 2 แถว) */}
-        <ImageTile src="/images/products/philo.webp" alt="PHILO Ladprao 18" className="md:row-span-2 lg:col-span-2" />
+        <ImageTile src="/images/projects/mag-plume-4k.webp" alt="Plume Townhome" className="md:row-span-2 lg:col-span-2" />
 
         <TextTile title={t.intro.eyebrow}>
           <p>{t.intro.statement}</p>
