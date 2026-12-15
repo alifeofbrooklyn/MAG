@@ -18,6 +18,96 @@ const GREETING = "Hi there! Welcome to MAG CONSULTANT.";
 const GREETING_SUB = "Need help with your project? Ask me anything!";
 const HEAD = "/images/mascot/head.webp";
 const WAVE = "/images/mascot/wave.webp";
+/** ภาพมาสคอตรอบตัว (หน้า → เฉียง → ข้าง → หลัง → หลังเฉียง) ใช้หมุนแบบ 3D ตอนเอาเมาส์ชี้ */
+const TURN = ["front", "q1", "side", "back", "q3"].map((n) => `/images/mascot/${n}.webp`);
+
+/**
+ * มาสคอตทั้งตัวแบบ 3D: ลอยขึ้นลง + เงาที่พื้น / เอียงตามเมาส์ (perspective) / ชี้แล้วหมุนรอบตัว
+ * pose: "front" ปกติ, "wave" ตอนทักทาย
+ */
+function Mascot3D({ pose, onClick, open }: { pose: "front" | "wave"; onClick: () => void; open: boolean }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [frame, setFrame] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const spin = useRef<number | null>(null);
+
+  // เอียงตัวตามตำแหน่งเมาส์ (เฉพาะคอม และไม่ได้ตั้งค่าลดการเคลื่อนไหว)
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = ref.current?.getBoundingClientRect();
+        if (!r) return;
+        const dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+        const dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+        setTilt({ x: Math.max(-1, Math.min(1, dy)) * -10, y: Math.max(-1, Math.min(1, dx)) * 28 });
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  // ชี้เมาส์ = หมุนรอบตัว 1 รอบ
+  const startSpin = () => {
+    if (spin.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0;
+    spin.current = window.setInterval(() => {
+      i += 1;
+      setFrame(i % TURN.length);
+      if (i >= TURN.length) {
+        window.clearInterval(spin.current!);
+        spin.current = null;
+        setFrame(0);
+      }
+    }, 110);
+  };
+  useEffect(() => () => void (spin.current && window.clearInterval(spin.current)), []);
+
+  const src = pose === "wave" && frame === 0 ? WAVE : TURN[frame];
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      onPointerEnter={startSpin}
+      aria-label={open ? "Close chat" : "Chat with MAG assistant"}
+      aria-expanded={open}
+      className="mascot-3d fixed bottom-1 right-2 z-50 h-[132px] w-[80px] sm:right-3"
+      style={{ perspective: "500px" }}
+    >
+      <span aria-hidden="true" className="mascot-shadow absolute bottom-1 left-1/2 h-3 w-14 -translate-x-1/2 rounded-[50%] bg-navy/40 blur-[3px]" />
+      <span className="mascot-bob absolute inset-0 block">
+        <span
+          className="absolute inset-0 block transition-transform duration-200 ease-out"
+          style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`, transformStyle: "preserve-3d" }}
+        >
+          {/* โหลดทุกท่าไว้ก่อน แล้วสลับด้วยการซ่อน/แสดง → หมุนลื่นไม่กระพริบ */}
+          {[...TURN, WAVE].map((u) => (
+            <Image
+              key={u}
+              src={u}
+              alt=""
+              fill
+              sizes="80px"
+              priority={u === TURN[0]}
+              className={`object-contain object-bottom drop-shadow-[0_6px_10px_rgba(3,42,87,.25)] ${u === src ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
+        </span>
+      </span>
+      {open ? (
+        <span className="absolute -top-1 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-brand text-white shadow-lift">
+          <X className="h-4 w-4" aria-hidden="true" />
+        </span>
+      ) : null}
+    </button>
+  );
+}
 
 const Avatar = ({ size }: { size: number }) => (
   <span className="relative block shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white/80" style={{ width: size, height: size }}>
@@ -222,7 +312,7 @@ export default function ChatBot(info: Info) {
         <div
           role="dialog"
           aria-label="Chat with MAG CONSULTANT"
-          className="fixed bottom-[88px] right-4 z-50 flex h-[min(520px,calc(100dvh-120px))] w-[min(360px,calc(100vw-32px))] flex-col overflow-hidden bg-white shadow-lift ring-1 ring-navy/10 sm:right-5"
+          className="fixed bottom-[142px] right-4 z-50 flex h-[min(500px,calc(100dvh-170px))] w-[min(360px,calc(100vw-32px))] flex-col overflow-hidden bg-white shadow-lift ring-1 ring-navy/10 sm:right-5"
         >
           <div className="flex items-center justify-between bg-brand px-4 py-3 text-white">
             <div className="flex items-center gap-3">
@@ -285,8 +375,8 @@ export default function ChatBot(info: Info) {
 
       {/* คำทักทาย + มาสคอตโบกมือ (กดเพื่อเปิดแชต) */}
       {greet && !open ? (
-        <div className="fixed bottom-3 right-[76px] z-50 flex items-end sm:right-[84px]">
-          <div className="relative mb-3 max-w-[min(230px,calc(100vw-170px))] bg-white px-4 py-3 text-navy shadow-lift ring-1 ring-navy/10">
+        <div className="fixed bottom-16 right-[92px] z-50 sm:right-[100px]">
+          <div className="relative max-w-[min(240px,calc(100vw-120px))] bg-white px-4 py-3 text-navy shadow-lift ring-1 ring-navy/10">
             <button
               type="button"
               onClick={hideGreet}
@@ -300,27 +390,12 @@ export default function ChatBot(info: Info) {
               <span className="mt-1 block text-[13px] font-light leading-snug text-navy/80">{GREETING_SUB}</span>
             </button>
           </div>
-          <button type="button" onClick={toggle} aria-label="Chat with us" className="relative order-first h-[110px] w-[62px] shrink-0">
-            <Image src={WAVE} alt="" fill sizes="62px" className="object-contain drop-shadow" />
-          </button>
+          {/* หางคำพูดชี้ไปที่มาสคอต */}
+          <span aria-hidden="true" className="absolute -right-2 bottom-4 h-4 w-4 rotate-45 bg-white" />
         </div>
       ) : null}
 
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={open ? "Close chat" : "Chat with us"}
-        aria-expanded={open}
-        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white text-white shadow-lift ring-2 ring-brand transition-transform hover:scale-105 sm:right-5"
-      >
-        {open ? (
-          <span className="flex h-full w-full items-center justify-center bg-brand">
-            <X className="h-6 w-6" aria-hidden="true" />
-          </span>
-        ) : (
-          <Image src={HEAD} alt="" fill sizes="56px" className="object-cover" />
-        )}
-      </button>
+      <Mascot3D pose={greet && !open ? "wave" : "front"} onClick={toggle} open={open} />
     </>
   );
 }

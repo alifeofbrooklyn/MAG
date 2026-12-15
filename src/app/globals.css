@@ -452,3 +452,15 @@ html.intro .nav-loader, html.no-js .nav-loader { display: none; }
   animation: none !important;
   transition: none !important;
 }
+
+/* =========================================================
+   มาสคอตแชตบอต — ลอยขึ้นลง + เงาพื้นหดขยายตาม
+   ========================================================= */
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes mascot-shadow { 0%, 100% { transform: translateX(-50%) scaleX(1); opacity: .45; } 50% { transform: translateX(-50%) scaleX(.75); opacity: .25; } }
+.mascot-bob { animation: mascot-bob 3s ease-in-out infinite; }
+.mascot-shadow { animation: mascot-shadow 3s ease-in-out infinite; }
+.mascot-3d:hover .mascot-bob { animation-duration: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .mascot-bob, .mascot-shadow { animation: none; }
+}

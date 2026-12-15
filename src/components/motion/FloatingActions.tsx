@@ -30,7 +30,7 @@ export default function FloatingActions({ phoneHref, phoneLabel, topLabel }: { p
   const vis = show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0";
 
   return (
-    <div className="fixed bottom-[92px] right-[20px] z-40 flex flex-col items-center gap-3 sm:right-[24px]">
+    <div className="fixed bottom-[146px] right-[16px] z-40 flex flex-col items-center gap-3 sm:right-[28px]">
       <a href={phoneHref} aria-label={phoneLabel} className={`${base} ${vis} bg-accent text-white hover:bg-brand sm:hidden`}>
         <Phone className="h-5 w-5" aria-hidden="true" />
       </a>
