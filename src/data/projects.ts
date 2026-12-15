@@ -134,7 +134,7 @@ export const projects: Project[] = [
     services: ["pm", "cm"],
   },
   {
-    category: "resort",
+    category: "hotel",
     image: img("mag-avani.webp"),
     name: t("Avani Samui (Chaweng Beach Club)", "Avani Samui (Chaweng Beach Club)"),
     location: t("หาดเฉวง เกาะสมุย", "Chaweng Beach, Koh Samui"),
@@ -211,6 +211,31 @@ export const projects: Project[] = [
     name: t("PHILO Ladprao 18", "PHILO Ladprao 18"),
     location: t("ลาดพร้าว 18 กรุงเทพฯ", "Ladprao 18, Bangkok"),
     services: ALL,
+  },
+  // ===== ย้ายมาจากหมวด Featured Products เดิม (ยังไม่มีข้อมูลสถานที่/บริการ — ใส่เพิ่มได้) =====
+  {
+    category: "hotel",
+    image: "/images/products/vista-sukhumvit.webp",
+    name: t("Vista Hotel (สุขุมวิท)", "Vista Hotel (Sukhumvit)"),
+    services: [],
+  },
+  {
+    category: "hotel",
+    image: "/images/products/lubd-siem-reap.webp",
+    name: t("LUB-D Siem Reap", "LUB-D Siem Reap"),
+    services: [],
+  },
+  {
+    category: "commercial",
+    image: "/images/products/dplus-office.webp",
+    name: t("Dplus Office", "Dplus Office"),
+    services: [],
+  },
+  {
+    category: "industrial",
+    image: "/images/products/dplus-factory.webp",
+    name: t("Dplus Factory & Warehouse", "Dplus Factory & Warehouse"),
+    services: [],
   },
 ];
 

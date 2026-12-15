@@ -217,7 +217,7 @@ const th: Dictionary = {
     phoneLabel: "โทรศัพท์",
     emailLabel: "อีเมล",
     hoursLabel: "เวลาทำการ",
-    hours: "จันทร์ – ศุกร์ 09:00 – 17:30 น.",
+    hours: "จันทร์ – ศุกร์ 09:00 – 17:00 น.",
     facebookLabel: "Facebook",
     mapLabel: "เปิดใน Google Maps",
     mapTitle: "แผนที่สำนักงาน MAG CONSULTANT บน Google Maps",

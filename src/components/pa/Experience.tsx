@@ -1,25 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { Building, Building2, Gem, Home, Hotel, Palmtree, type LucideIcon } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Building, Building2, Factory, Home, Hotel, type LucideIcon } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
 import { projects, type ProjectCategory } from "@/data/projects";
-import { products } from "@/data/products";
 
 /**
  * Experience แบบ projectsasia.co.th
- * แถบ "Highlighted Projects" → ไอคอนหมวด → แบนเนอร์หมวด → รายการโครงการ (รูปซ้าย ข้อความขวา)
+ * แถบ "Highlighted Projects" → ไอคอนหมวด → แบนเนอร์หมวด → รายการโครงการ
+ * (รูปใหญ่ซ้าย ข้อความขวา คั่นแต่ละโครงการด้วยเส้นเข้ม)
+ * หมวดและลำดับมาจาก src/data/projects.ts / ชื่อหมวดอยู่ที่ src/i18n/en.ts → projects.categories
  */
-type Key = ProjectCategory | "featured";
-
-const ICONS: Partial<Record<Key, LucideIcon>> = {
+const ICONS: Partial<Record<ProjectCategory, LucideIcon>> = {
   hotel: Hotel,
-  resort: Palmtree,
   residential: Home,
   mixedUse: Building2,
   commercial: Building,
-  featured: Gem,
+  industrial: Factory,
 };
 
 const SERVICE: Record<string, string> = { pm: "Project Management", cm: "Construction Management", qs: "Quantity Surveying" };
@@ -28,33 +26,25 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
   const cats = useMemo(() => {
     const seen: ProjectCategory[] = [];
     projects.forEach((p) => !seen.includes(p.category) && seen.push(p.category));
-    return [...seen, "featured"] as Key[];
+    return seen;
   }, []);
-  const [cat, setCat] = useState<Key>(cats[0]);
+  const [cat, setCat] = useState<ProjectCategory>(cats[0]);
 
-  // เปิดจากลิงก์ #products (หน้า Products เดิม) → ไปหมวดผลงานเด่น
-  useEffect(() => {
-    if (location.hash === "#products") setCat("featured");
-  }, []);
-
-  const label = (k: Key) => (k === "featured" ? t.products.title : t.projects.categories[k]);
-  const list =
-    cat === "featured"
-      ? products.map((p) => ({ key: p.slug, image: p.image, name: p.name, place: undefined as string | undefined, info: p.type[locale], detail: undefined as string | undefined, desc: undefined as string | undefined }))
-      : projects
-          .filter((p) => p.category === cat)
-          .map((p) => ({
-            key: p.image,
-            image: p.image,
-            name: p.name[locale],
-            place: p.location?.[locale],
-            info: p.services.map((s) => SERVICE[s]).join(" · "),
-            detail: p.detail?.[locale],
-            desc: p.description?.[locale],
-          }));
+  const label = (k: ProjectCategory) => t.projects.categories[k];
+  const list = projects
+    .filter((p) => p.category === cat)
+    .map((p) => ({
+      key: p.image,
+      image: p.image,
+      name: p.name[locale],
+      place: p.location?.[locale],
+      info: p.services.map((s) => SERVICE[s]).join(" · "),
+      detail: p.detail?.[locale],
+      desc: p.description?.[locale],
+    }));
 
   return (
-    <div id="products">
+    <div>
       <div className="bg-brand-dark px-5 py-6 sm:px-8 lg:px-10">
         <h1 className="pa-h2 text-white">Highlighted Projects</h1>
       </div>
@@ -85,18 +75,20 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
       <div className="relative h-[220px] overflow-hidden bg-brand-dark sm:h-[260px]">
         {list[0] ? <Image key={list[0].image} src={list[0].image} alt="" fill sizes="100vw" className="object-cover opacity-75" /> : null}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-dark/25 to-brand-dark/75" />
-        <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">
-          {label(cat)}
-        </p>
+        <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">{label(cat)}</p>
       </div>
 
-      <ul className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+      {/* รายการโครงการ: รูปใหญ่ซ้าย (~40%) / ข้อความขวา / เส้นคั่นเข้ม 2px */}
+      <ul className="mx-auto max-w-6xl px-5 sm:px-8">
         {list.map((p) => (
-          <li key={p.key} className="grid gap-8 border-b border-navy/25 py-10 last:border-b-0 md:grid-cols-[minmax(0,380px)_1fr] md:items-center">
-            <div className="relative aspect-[4/3] overflow-hidden bg-tint">
-              <Image src={p.image} alt={p.name} fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
+          <li
+            key={p.key}
+            className="grid gap-6 border-b-2 border-navy py-10 last:border-b-0 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-12"
+          >
+            <div className="relative aspect-[4/3] overflow-hidden bg-tint md:aspect-[5/6]">
+              <Image src={p.image} alt={p.name} fill sizes="(min-width: 1152px) 470px, (min-width: 768px) 40vw, 100vw" className="object-cover" />
             </div>
-            <div className="pa-text text-navy">
+            <div className="pa-text text-navy md:pt-2">
               <h2 className="pa-h3 mb-[15px] text-navy">{p.name}</h2>
               <dl>
                 {p.place ? (
@@ -105,13 +97,15 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
                     <dd className="inline">{p.place}</dd>
                   </div>
                 ) : null}
-                <div>
-                  <dt className="inline">{cat === "featured" ? "Type : " : "Services : "}</dt>
-                  <dd className="inline">{p.info}</dd>
-                </div>
+                {p.info ? (
+                  <div>
+                    <dt className="inline">Services : </dt>
+                    <dd className="inline">{p.info}</dd>
+                  </div>
+                ) : null}
               </dl>
               {p.detail ? <p className="mt-[15px]">{p.detail}</p> : null}
-              {p.desc ? <p className="mt-[15px] line-clamp-4">{p.desc}</p> : null}
+              {p.desc ? <p className="mt-[15px]">{p.desc}</p> : null}
             </div>
           </li>
         ))}

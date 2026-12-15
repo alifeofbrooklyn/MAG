@@ -5,9 +5,10 @@ import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import FloatingActions from "@/components/motion/FloatingActions";
+import ChatBot from "@/components/motion/ChatBot";
 import { site } from "@/data/site";
 
-/** โครงหน้าที่ใช้ร่วมกันทุกหน้า: Header (สูง 72px) + เนื้อหา + Footer + ปุ่มลอย */
+/** โครงหน้าที่ใช้ร่วมกันทุกหน้า: Header (สูง 72px) + เนื้อหา + Footer + ปุ่มลอย + แชตบอต */
 export default function PageShell({ t, locale, children }: { t: Dictionary; locale: Locale; children: ReactNode }) {
   return (
     <>
@@ -17,6 +18,15 @@ export default function PageShell({ t, locale, children }: { t: Dictionary; loca
       <Reveal />
       <SmoothScroll />
       <FloatingActions phoneHref={site.phoneHref} phoneLabel={t.contact.phoneLabel} topLabel={t.footer.backToTop} />
+      <ChatBot
+        locale={locale}
+        phone={site.phone}
+        phoneHref={site.phoneHref}
+        email={site.email}
+        address={t.company.address}
+        hours={t.contact.hours}
+        mapLink={site.mapLink}
+      />
     </>
   );
 }

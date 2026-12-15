@@ -25,23 +25,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p>{t.about.p2}</p>
           <p>{t.about.p3}</p>
         </TextTile>
-        <ImageTile src="/images/products/hero-ratchawong.webp" alt="The Ratchawong Hotel" />
-        <ImageTile src="/images/projects/mag-oblique.webp" alt="OBLIQUE RESIDENCE" />
+        {/* รูปใหญ่ 1 รูป (กว้าง 2 ช่อง สูง 2 แถว) */}
+        <ImageTile src="/images/products/philo.webp" alt="PHILO Ladprao 18" className="md:row-span-2 lg:col-span-2" />
 
         <TextTile title={t.intro.eyebrow}>
           <p>{t.intro.statement}</p>
           <p>{t.serviceDetail.intro}</p>
         </TextTile>
-        <ImageTile src="/images/projects/mag-avani.webp" alt="Avani Samui" />
-        <ImageTile src="/images/products/hero-harn.webp" alt="Harn Office Building" />
 
         <ImageTile src="/images/projects/mag-baan100.webp" alt="Baan 100 – Royal Bangkok Sports Club" />
-        <TextTile title={t.mission.eyebrow}>
-          <p>{t.mission.lead}</p>
-          <p>Every project is delivered on time, within budget and to the specified quality.</p>
-          <p>{t.quality.quote}</p>
+        <TextTile title="Philosophy">
+          <p>
+            To provide a consistent high standard of management on a Mag Consultant projects to ensure complete Client
+            satisfaction and thus the enhancement of the Client&rsquo;s and Mag Consultant reputation
+          </p>
         </TextTile>
-        <ImageTile src="/images/projects/mag-yannawa.webp" alt="Yannawa Residence" />
+        <ImageTile src="/images/projects/mag-yannawa.webp" alt="Yannawa Residence" className="md:col-span-2 lg:col-span-1" />
       </TileGrid>
     </PageShell>
   );

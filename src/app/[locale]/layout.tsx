@@ -76,7 +76,7 @@ export default async function LocaleLayout({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
-      closes: "17:30",
+      closes: "17:00",
     },
     sameAs: [site.facebook],
     areaServed: "TH",

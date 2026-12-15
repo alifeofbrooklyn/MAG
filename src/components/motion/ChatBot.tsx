@@ -1,0 +1,251 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { MessageCircle, Send, X } from "lucide-react";
+import { pageHref } from "@/data/site";
+
+/**
+ * แชตบอตมุมขวาล่าง — ตอบคำถามที่พบบ่อยจากข้อมูลบนเว็บ (ไม่ใช้ AI / ไม่ต้องมีเซิร์ฟเวอร์)
+ * - กดปุ่มคำถามด่วน หรือพิมพ์ถาม (รองรับคำค้นทั้งอังกฤษและไทย)
+ * - ถ้าไม่เข้าใจคำถาม จะแนะนำให้ติดต่อบริษัทโดยตรง
+ * แก้คำตอบ / เพิ่มคำถาม ได้ที่ TOPICS ด้านล่าง
+ */
+
+type Info = { phone: string; phoneHref: string; email: string; address: string; hours: string; mapLink: string; locale: string };
+type Topic = { id: string; label: string; keywords: string[]; answer: (i: Info) => ReactNode };
+
+const A = ({ href, children }: { href: string; children: ReactNode }) => (
+  <Link href={href} className="text-brand underline underline-offset-2">
+    {children}
+  </Link>
+);
+
+const TOPICS: Topic[] = [
+  {
+    id: "services",
+    label: "Our services",
+    keywords: ["service", "pm", "cm", "qs", "project management", "construction management", "quantity", "survey", "what do you do", "บริการ", "ทำอะไร", "งานอะไร"],
+    answer: (i) => (
+      <>
+        We provide three core services: <b className="font-normal">Project Management (PM)</b>,{" "}
+        <b className="font-normal">Construction Management (CM)</b> and <b className="font-normal">Quantity Surveying (QS)</b> — from initial
+        concept to final close-out. More on <A href={pageHref(i.locale, "services")}>What We Do</A>.
+      </>
+    ),
+  },
+  {
+    id: "projects",
+    label: "Our projects",
+    keywords: ["project", "experience", "portfolio", "hotel", "resort", "residential", "office", "retail", "factory", "work", "ผลงาน", "โครงการ", "โรงแรม"],
+    answer: (i) => (
+      <>
+        Our team has worked on more than 100 projects — hotels &amp; resorts, residential, mixed-use, offices &amp; retail, and factories &amp;
+        warehouses. See highlights on <A href={pageHref(i.locale, "projects")}>Experience</A>.
+      </>
+    ),
+  },
+  {
+    id: "contact",
+    label: "Contact details",
+    keywords: ["contact", "phone", "call", "tel", "email", "e-mail", "mail", "reach", "ติดต่อ", "เบอร์", "โทร", "อีเมล"],
+    answer: (i) => (
+      <>
+        Tel. <a href={i.phoneHref} className="text-brand underline underline-offset-2">{i.phone}</a>
+        <br />
+        E-mail: <a href={`mailto:${i.email}`} className="text-brand underline underline-offset-2">{i.email}</a>
+        <br />
+        Or send us a message on <A href={pageHref(i.locale, "contact")}>Contact Us</A>.
+      </>
+    ),
+  },
+  {
+    id: "hours",
+    label: "Office hours",
+    keywords: ["hour", "open", "time", "when", "office hours", "เวลา", "เปิด", "ปิด"],
+    answer: (i) => <>Our office hours are {i.hours}.</>,
+  },
+  {
+    id: "location",
+    label: "Office location",
+    keywords: ["where", "address", "location", "map", "office", "ที่อยู่", "อยู่ที่ไหน", "แผนที่", "ออฟฟิศ"],
+    answer: (i) => (
+      <>
+        {i.address}
+        <br />
+        <a href={i.mapLink} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">
+          Open in Google Maps
+        </a>
+      </>
+    ),
+  },
+  {
+    id: "quote",
+    label: "Request a quotation",
+    keywords: ["quote", "quotation", "price", "cost", "fee", "budget", "hire", "proposal", "ราคา", "ค่าบริการ", "ใบเสนอราคา", "จ้าง"],
+    answer: (i) => (
+      <>
+        Every project is different, so we prepare a proposal based on your scope. Please share your project details on{" "}
+        <A href={pageHref(i.locale, "contact")}>Contact Us</A> or call <a href={i.phoneHref} className="text-brand underline underline-offset-2">{i.phone}</a>.
+      </>
+    ),
+  },
+  {
+    id: "team",
+    label: "Management team",
+    keywords: ["team", "management", "who", "people", "director", "ทีม", "ผู้บริหาร"],
+    answer: (i) => (
+      <>
+        Our management team is led by Sirichai Prasitsangaree, Witsanu Baikasem and Watcharasak Hirunroj. Meet them on{" "}
+        <A href={pageHref(i.locale, "team")}>The Management Team</A>.
+      </>
+    ),
+  },
+  {
+    id: "about",
+    label: "About MAG",
+    keywords: ["about", "company", "mag", "history", "who are you", "experience year", "เกี่ยวกับ", "บริษัท", "ประวัติ"],
+    answer: (i) => (
+      <>
+        MAG CONSULTANT is a project management consultancy in Thailand with over twenty years of team experience. Read more on{" "}
+        <A href={pageHref(i.locale, "about")}>Who We Are</A>.
+      </>
+    ),
+  },
+];
+
+const QUICK = ["services", "projects", "quote", "contact", "hours", "location"];
+
+type Msg = { from: "bot" | "user"; body: ReactNode };
+
+function match(text: string) {
+  const q = text.toLowerCase();
+  let best: Topic | undefined;
+  let score = 0;
+  for (const tp of TOPICS) {
+    const s = tp.keywords.reduce((n, k) => (q.includes(k) ? n + k.length : n), 0);
+    if (s > score) (best = tp), (score = s);
+  }
+  return best;
+}
+
+export default function ChatBot(info: Info) {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [msgs, setMsgs] = useState<Msg[]>([
+    { from: "bot", body: <>Hello! I&rsquo;m the MAG CONSULTANT assistant. How can we help you today?</> },
+  ]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, open]);
+
+  useEffect(() => {
+    if (!open) return;
+    // โฟกัสช่องพิมพ์เฉพาะคอม (มือถือจะเด้งคีย์บอร์ดบังหน้าจอ)
+    if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const reply = (userText: string, topic?: Topic) => {
+    const tp = topic ?? match(userText);
+    const answer: ReactNode = tp ? (
+      tp.answer(info)
+    ) : (
+      <>
+        Sorry, I&rsquo;m not sure about that. Our team will be happy to help — call{" "}
+        <a href={info.phoneHref} className="text-brand underline underline-offset-2">{info.phone}</a>, e-mail{" "}
+        <a href={`mailto:${info.email}`} className="text-brand underline underline-offset-2">{info.email}</a> or use{" "}
+        <A href={pageHref(info.locale, "contact")}>Contact Us</A>.
+      </>
+    );
+    setMsgs((m) => [...m, { from: "user", body: userText }, { from: "bot", body: answer }]);
+  };
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const v = input.trim();
+    if (!v) return;
+    setInput("");
+    reply(v);
+  };
+
+  return (
+    <>
+      {open ? (
+        <div
+          role="dialog"
+          aria-label="Chat with MAG CONSULTANT"
+          className="fixed bottom-[88px] right-4 z-50 flex h-[min(520px,calc(100dvh-120px))] w-[min(360px,calc(100vw-32px))] flex-col overflow-hidden bg-white shadow-lift ring-1 ring-navy/10 sm:right-5"
+        >
+          <div className="flex items-center justify-between bg-brand px-4 py-3 text-white">
+            <div>
+              <p className="text-[15px] font-normal leading-tight">MAG CONSULTANT</p>
+              <p className="text-[12px] font-light text-white/80">Ask us anything</p>
+            </div>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="p-1 hover:bg-white/15">
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div ref={listRef} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto bg-tint px-4 py-4" aria-live="polite">
+            {msgs.map((m, i) => (
+              <div key={i} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>
+                <div
+                  className={`max-w-[85%] px-3 py-2 text-[14px] font-light leading-[1.5] ${
+                    m.from === "user" ? "bg-brand text-white" : "bg-white text-navy ring-1 ring-navy/10"
+                  }`}
+                >
+                  {m.body}
+                </div>
+              </div>
+            ))}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {QUICK.map((id) => {
+                const tp = TOPICS.find((x) => x.id === id)!;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => reply(tp.label, tp)}
+                    className="border border-brand/40 bg-white px-3 py-1 text-[13px] font-light text-brand hover:bg-brand hover:text-white"
+                  >
+                    {tp.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-navy/10 bg-white p-2">
+            <input
+              ref={inputRef}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Type your question…"
+              aria-label="Your question"
+              className="min-w-0 flex-1 px-2 py-2 text-[16px] font-light text-navy outline-none placeholder:text-navy/40 sm:text-[14px]"
+            />
+            <button type="submit" aria-label="Send" className="flex h-9 w-9 items-center justify-center bg-brand text-white hover:bg-brand-dark">
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? "Close chat" : "Chat with us"}
+        aria-expanded={open}
+        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lift transition-colors hover:bg-brand-dark sm:right-5"
+      >
+        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <MessageCircle className="h-6 w-6" aria-hidden="true" />}
+      </button>
+    </>
+  );
+}
