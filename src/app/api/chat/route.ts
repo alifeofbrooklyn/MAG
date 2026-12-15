@@ -28,22 +28,42 @@ function rateLimited(ip: string) {
   return recent.length > 30; // เกิน 30 ข้อความ / 10 นาที
 }
 
+/** ข้อผิดพลาดจาก AI พร้อมรหัสสถานะ (ส่งกลับไปให้หน้าเว็บแบบย่อ เพื่อหาสาเหตุได้ — ไม่มีคีย์หลุด) */
+class AiError extends Error {
+  constructor(public detail: string) {
+    super(detail);
+  }
+}
+
+// ลองรุ่น Gemini ตามลำดับ — ถ้ารุ่นไหนไม่มีแล้ว (404) จะลองรุ่นถัดไปให้อัตโนมัติ
+const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"];
+
 async function askGemini(key: string, msgs: Msg[]) {
-  const model = process.env.CHAT_MODEL || "gemini-flash-latest";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-      generationConfig: { maxOutputTokens: 500, temperature: 0.3 },
-    }),
-  });
-  if (!res.ok) throw new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = await res.json();
-  const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
-  if (!text) throw new Error("gemini empty");
-  return text;
+  const models = process.env.CHAT_MODEL ? [process.env.CHAT_MODEL, ...GEMINI_MODELS] : GEMINI_MODELS;
+  let lastErr = "gemini:unknown";
+  for (const model of models) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+        generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
+      if (text) return text;
+      lastErr = `gemini:${model}:empty:${data?.candidates?.[0]?.finishReason ?? data?.promptFeedback?.blockReason ?? "?"}`;
+      continue;
+    }
+    const body = (await res.text()).slice(0, 300);
+    console.error(`[chat] gemini ${model} ${res.status}: ${body}`);
+    lastErr = `gemini:${model}:${res.status}`;
+    if (res.status !== 404) break; // 400 คีย์ผิด / 403 ไม่มีสิทธิ์ / 429 โควตาหมด → ลองรุ่นอื่นก็ไม่ช่วย
+  }
+  throw new AiError(lastErr);
 }
 
 async function askClaude(key: string, msgs: Msg[]) {
@@ -53,10 +73,13 @@ async function askClaude(key: string, msgs: Msg[]) {
     headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model, max_tokens: 500, temperature: 0.3, system: SYSTEM, messages: msgs }),
   });
-  if (!res.ok) throw new Error(`claude ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) {
+    console.error(`[chat] claude ${model} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    throw new AiError(`claude:${model}:${res.status}`);
+  }
   const data = await res.json();
   const text: string = (data?.content ?? []).map((b: { type: string; text?: string }) => (b.type === "text" ? b.text : "")).join("").trim();
-  if (!text) throw new Error("claude empty");
+  if (!text) throw new AiError(`claude:${model}:empty`);
   return text;
 }
 
@@ -100,6 +123,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, reply });
   } catch (err) {
     console.error("[chat]", err);
-    return NextResponse.json({ ok: false, error: "ai_error" }, { status: 502 });
+    const detail = err instanceof AiError ? err.detail : "network";
+    return NextResponse.json({ ok: false, error: "ai_error", detail }, { status: 502 });
   }
 }

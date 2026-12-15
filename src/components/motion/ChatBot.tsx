@@ -129,7 +129,7 @@ const TOPICS: Topic[] = [
   {
     id: "services",
     label: "Our services",
-    keywords: ["service", "pm", "cm", "qs", "project management", "construction management", "quantity", "survey", "what do you do", "บริการ", "ทำอะไร", "งานอะไร"],
+    keywords: ["service", "pm", "cm", "qs", "project management", "construction management", "quantity", "survey", "what do you do", "บริการ", "ทำอะไร", "งานอะไร", "ควบคุมงาน", "บริหารโครงการ", "ประมาณราคา", "ถอดแบบ"],
     answer: (i) => (
       <>
         We provide three core services: <b className="font-normal">Project Management (PM)</b>,{" "}
@@ -141,7 +141,7 @@ const TOPICS: Topic[] = [
   {
     id: "projects",
     label: "Our projects",
-    keywords: ["project", "experience", "portfolio", "hotel", "resort", "residential", "office", "retail", "work", "ผลงาน", "โครงการ", "โรงแรม"],
+    keywords: ["project", "experience", "portfolio", "hotel", "resort", "residential", "retail", "work", "ผลงาน", "โครงการ", "โรงแรม", "รีสอร์ท", "บ้าน", "ที่พักอาศัย", "อาคาร"],
     answer: (i) => (
       <>
         Our team has worked on more than 100 projects — hotels &amp; resorts, residential, mixed-use, and offices &amp; retail.
@@ -152,7 +152,7 @@ const TOPICS: Topic[] = [
   {
     id: "contact",
     label: "Contact details",
-    keywords: ["contact", "phone", "call", "tel", "email", "e-mail", "mail", "reach", "ติดต่อ", "เบอร์", "โทร", "อีเมล"],
+    keywords: ["contact", "phone", "call", "tel", "email", "e-mail", "mail", "reach", "line", "ติดต่อ", "เบอร์", "โทร", "อีเมล", "เมล", "ไลน์"],
     answer: (i) => (
       <>
         Tel. <a href={i.phoneHref} className="text-brand underline underline-offset-2">{i.phone}</a>
@@ -166,13 +166,13 @@ const TOPICS: Topic[] = [
   {
     id: "hours",
     label: "Office hours",
-    keywords: ["hour", "open", "time", "when", "office hours", "เวลา", "เปิด", "ปิด"],
+    keywords: ["hour", "open", "time", "when", "office hours", "เวลา", "เปิด", "ปิด", "ทำการ", "วันไหน", "กี่โมง"],
     answer: (i) => <>Our office hours are {i.hours}.</>,
   },
   {
     id: "location",
     label: "Office location",
-    keywords: ["where", "address", "location", "map", "office", "ที่อยู่", "อยู่ที่ไหน", "แผนที่", "ออฟฟิศ"],
+    keywords: ["where", "address", "location", "located", "map", "direction", "office", "ที่อยู่", "อยู่ที่ไหน", "อยู่ไหน", "ที่ตั้ง", "ตั้งอยู่", "ตำแหน่ง", "แผนที่", "ออฟฟิศ", "สำนักงาน", "เดินทาง", "ไปยังไง", "พิกัด"],
     answer: (i) => (
       <>
         {i.address}
@@ -186,7 +186,7 @@ const TOPICS: Topic[] = [
   {
     id: "quote",
     label: "Request a quotation",
-    keywords: ["quote", "quotation", "price", "cost", "fee", "budget", "hire", "proposal", "ราคา", "ค่าบริการ", "ใบเสนอราคา", "จ้าง"],
+    keywords: ["quote", "quotation", "price", "cost", "fee", "budget", "hire", "proposal", "ราคา", "ค่าบริการ", "ใบเสนอราคา", "จ้าง", "เท่าไหร่", "เท่าไร", "ค่าใช้จ่าย"],
     answer: (i) => (
       <>
         Every project is different, so we prepare a proposal based on your scope. Please share your project details on{" "}
@@ -197,7 +197,7 @@ const TOPICS: Topic[] = [
   {
     id: "team",
     label: "Management team",
-    keywords: ["team", "management", "who", "people", "director", "ทีม", "ผู้บริหาร"],
+    keywords: ["team", "management", "who", "people", "director", "ceo", "ทีม", "ผู้บริหาร", "ผู้จัดการ", "เจ้าของ", "ใครบ้าง"],
     answer: (i) => (
       <>
         Our management team is led by Sirichai Prasitsangaree, Witsanu Baikasem and Watcharasak Hirunroj. Meet them on{" "}
@@ -304,6 +304,19 @@ export default function ChatBot(info: Info) {
   const faqAnswer = (userText: string, topic?: Topic): Msg => {
     const tp = topic ?? match(userText);
     if (tp) return { from: "bot", body: tp.answer(info), text: `(Shared information about: ${tp.label})` };
+    if (/[\u0E00-\u0E7F]/.test(userText))
+      return {
+        from: "bot",
+        text: "ขออภัยครับ ยังตอบคำถามนี้ไม่ได้ กรุณาติดต่อทีมงานทางโทรศัพท์ อีเมล หรือหน้า Contact Us",
+        body: (
+          <>
+            ขออภัยครับ ยังตอบคำถามนี้ไม่ได้ ทีมงานยินดีช่วยครับ — โทร{" "}
+            <a href={info.phoneHref} className="text-brand underline underline-offset-2">{info.phone}</a> อีเมล{" "}
+            <a href={`mailto:${info.email}`} className="text-brand underline underline-offset-2">{info.email}</a> หรือ{" "}
+            <A href={pageHref(info.locale, "contact")}>Contact Us</A>
+          </>
+        ),
+      };
     return {
       from: "bot",
       text: "Sorry, I'm not sure about that. Please contact our team by phone, e-mail or the Contact Us page.",
@@ -340,7 +353,10 @@ export default function ChatBot(info: Info) {
       if (res.ok && data.ok && typeof data.reply === "string") bot = { from: "bot", body: <Linkify text={data.reply} />, text: data.reply };
       else if (data.error === "rate_limited")
         bot = { from: "bot", body: "You're sending messages very quickly — please wait a moment and try again.", text: "Rate limited." };
-      else bot = faqAnswer(userText);
+      else {
+        if (data.detail) console.warn("[chatbot] AI unavailable:", data.detail);
+        bot = faqAnswer(userText);
+      }
     } catch {
       bot = faqAnswer(userText);
     }
