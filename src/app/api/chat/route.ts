@@ -54,7 +54,8 @@ async function askGemini(key: string, msgs: Msg[]) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM }] },
           contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
+          // รุ่นใหม่ "คิด" ก่อนตอบและนับรวมในโควตาคำตอบ → เผื่อไว้ 2048 กันคำตอบถูกตัดกลางประโยค
+          generationConfig: { maxOutputTokens: 2048, temperature: 0.3 },
         }),
         signal: AbortSignal.timeout(Math.min(15_000, left)),
       });
@@ -65,7 +66,10 @@ async function askGemini(key: string, msgs: Msg[]) {
     if (res.ok) {
       const data = await res.json();
       const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
-      if (text) return text;
+      if (text) {
+        if (tried.length) console.warn(`[chat] gemini fallback used ${model} after: ${tried.join(", ")}`);
+        return { text, model, tried };
+      }
       tried.push(`${model}:empty:${data?.candidates?.[0]?.finishReason ?? data?.promptFeedback?.blockReason ?? "?"}`);
       continue;
     }
@@ -94,7 +98,7 @@ async function askClaude(key: string, msgs: Msg[]) {
   const data = await res.json();
   const text: string = (data?.content ?? []).map((b: { type: string; text?: string }) => (b.type === "text" ? b.text : "")).join("").trim();
   if (!text) throw new AiError(`claude:${model}:empty`);
-  return text;
+  return { text, model, tried: [] as string[] };
 }
 
 export async function POST(req: Request) {
@@ -133,8 +137,9 @@ export async function POST(req: Request) {
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
   try {
-    const reply = GEMINI_API_KEY ? await askGemini(GEMINI_API_KEY, msgs) : await askClaude(ANTHROPIC_API_KEY!, msgs);
-    return NextResponse.json({ ok: true, reply });
+    const r = GEMINI_API_KEY ? await askGemini(GEMINI_API_KEY, msgs) : await askClaude(ANTHROPIC_API_KEY!, msgs);
+    // model / tried = รุ่นที่ตอบ และรุ่นที่ลองแล้วไม่สำเร็จ (ไว้ดูสาเหตุถ้าตอบช้า)
+    return NextResponse.json({ ok: true, reply: r.text, model: r.model, tried: r.tried });
   } catch (err) {
     console.error("[chat]", err);
     const detail = err instanceof AiError ? err.detail : "network";
