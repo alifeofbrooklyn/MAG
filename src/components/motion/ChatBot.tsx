@@ -1,16 +1,29 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { pageHref } from "@/data/site";
 
 /**
  * แชตบอตมุมขวาล่าง — ตอบคำถามที่พบบ่อยจากข้อมูลบนเว็บ (ไม่ใช้ AI / ไม่ต้องมีเซิร์ฟเวอร์)
  * - กดปุ่มคำถามด่วน หรือพิมพ์ถาม (รองรับคำค้นทั้งอังกฤษและไทย)
  * - ถ้าไม่เข้าใจคำถาม จะแนะนำให้ติดต่อบริษัทโดยตรง
- * แก้คำตอบ / เพิ่มคำถาม ได้ที่ TOPICS ด้านล่าง
+ * - มีมาสคอต MAG (public/images/mascot/) ที่ปุ่ม หัวแชต และคำทักทายที่เด้งขึ้นมาตอนเข้าเว็บ
+ * แก้คำตอบ / เพิ่มคำถาม ได้ที่ TOPICS ด้านล่าง / แก้คำทักทายที่ GREETING
  */
+
+const GREETING = "Hi there! Welcome to MAG CONSULTANT.";
+const GREETING_SUB = "Need help with your project? Ask me anything!";
+const HEAD = "/images/mascot/head.webp";
+const WAVE = "/images/mascot/wave.webp";
+
+const Avatar = ({ size }: { size: number }) => (
+  <span className="relative block shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white/80" style={{ width: size, height: size }}>
+    <Image src={HEAD} alt="" fill sizes={`${size}px`} className="object-cover" />
+  </span>
+);
 
 type Info = { phone: string; phoneHref: string; email: string; address: string; hours: string; mapLink: string; locale: string };
 type Topic = { id: string; label: string; keywords: string[]; answer: (i: Info) => ReactNode };
@@ -131,12 +144,41 @@ function match(text: string) {
 
 export default function ChatBot(info: Info) {
   const [open, setOpen] = useState(false);
+  const [greet, setGreet] = useState(false);
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>([
-    { from: "bot", body: <>Hello! I&rsquo;m the MAG CONSULTANT assistant. How can we help you today?</> },
+    {
+      from: "bot",
+      body: (
+        <>
+          Hi there! Welcome to MAG CONSULTANT. I&rsquo;m here to help — ask me about our services, projects, or how to get in touch.
+        </>
+      ),
+    },
   ]);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // คำทักทายเด้งขึ้นหลังเข้าเว็บ 1.5 วิ (ปิดแล้วจะไม่ขึ้นอีกจนกว่าจะปิดแท็บ)
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("mag-greet") === "1";
+    } catch {}
+    if (seen) return;
+    const id = window.setTimeout(() => setGreet(true), 1500);
+    return () => window.clearTimeout(id);
+  }, []);
+  const hideGreet = () => {
+    setGreet(false);
+    try {
+      sessionStorage.setItem("mag-greet", "1");
+    } catch {}
+  };
+  const toggle = () => {
+    hideGreet();
+    setOpen((o) => !o);
+  };
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -183,9 +225,12 @@ export default function ChatBot(info: Info) {
           className="fixed bottom-[88px] right-4 z-50 flex h-[min(520px,calc(100dvh-120px))] w-[min(360px,calc(100vw-32px))] flex-col overflow-hidden bg-white shadow-lift ring-1 ring-navy/10 sm:right-5"
         >
           <div className="flex items-center justify-between bg-brand px-4 py-3 text-white">
-            <div>
+            <div className="flex items-center gap-3">
+              <Avatar size={40} />
+              <div>
               <p className="text-[15px] font-normal leading-tight">MAG CONSULTANT</p>
               <p className="text-[12px] font-light text-white/80">Ask us anything</p>
+              </div>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="p-1 hover:bg-white/15">
               <X className="h-5 w-5" aria-hidden="true" />
@@ -194,7 +239,8 @@ export default function ChatBot(info: Info) {
 
           <div ref={listRef} data-lenis-prevent className="flex-1 space-y-3 overflow-y-auto bg-tint px-4 py-4" aria-live="polite">
             {msgs.map((m, i) => (
-              <div key={i} className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}>
+              <div key={i} className={`flex items-end gap-2 ${m.from === "user" ? "justify-end" : "justify-start"}`}>
+                {m.from === "bot" ? <Avatar size={28} /> : null}
                 <div
                   className={`max-w-[85%] px-3 py-2 text-[14px] font-light leading-[1.5] ${
                     m.from === "user" ? "bg-brand text-white" : "bg-white text-navy ring-1 ring-navy/10"
@@ -237,14 +283,43 @@ export default function ChatBot(info: Info) {
         </div>
       ) : null}
 
+      {/* คำทักทาย + มาสคอตโบกมือ (กดเพื่อเปิดแชต) */}
+      {greet && !open ? (
+        <div className="fixed bottom-3 right-[76px] z-50 flex items-end sm:right-[84px]">
+          <div className="relative mb-3 max-w-[min(230px,calc(100vw-170px))] bg-white px-4 py-3 text-navy shadow-lift ring-1 ring-navy/10">
+            <button
+              type="button"
+              onClick={hideGreet}
+              aria-label="Dismiss greeting"
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-navy text-white hover:bg-brand"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={toggle} className="text-left">
+              <span className="block text-[14px] font-normal leading-snug">{GREETING}</span>
+              <span className="mt-1 block text-[13px] font-light leading-snug text-navy/80">{GREETING_SUB}</span>
+            </button>
+          </div>
+          <button type="button" onClick={toggle} aria-label="Chat with us" className="relative order-first h-[110px] w-[62px] shrink-0">
+            <Image src={WAVE} alt="" fill sizes="62px" className="object-contain drop-shadow" />
+          </button>
+        </div>
+      ) : null}
+
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-label={open ? "Close chat" : "Chat with us"}
         aria-expanded={open}
-        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-lift transition-colors hover:bg-brand-dark sm:right-5"
+        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white text-white shadow-lift ring-2 ring-brand transition-transform hover:scale-105 sm:right-5"
       >
-        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <MessageCircle className="h-6 w-6" aria-hidden="true" />}
+        {open ? (
+          <span className="flex h-full w-full items-center justify-center bg-brand">
+            <X className="h-6 w-6" aria-hidden="true" />
+          </span>
+        ) : (
+          <Image src={HEAD} alt="" fill sizes="56px" className="object-cover" />
+        )}
       </button>
     </>
   );

@@ -38,8 +38,6 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
       name: p.name[locale],
       place: p.location?.[locale],
       info: p.services.map((s) => SERVICE[s]).join(" · "),
-      detail: p.detail?.[locale],
-      desc: p.description?.[locale],
     }));
 
   return (
@@ -77,7 +75,7 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
         <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">{label(cat)}</p>
       </div>
 
-      {/* รายการโครงการ: รูปใหญ่ซ้าย (~40%) / ชื่อ+รายละเอียดอยู่กึ่งกลางแนวตั้ง / เส้นคั่นเข้ม 2px ยาวเกือบเต็มจอ */}
+      {/* รายการโครงการ: รูปใหญ่ซ้าย (~40%) / ชื่อ / Place / Services อยู่กึ่งกลางแนวตั้ง / เส้นคั่นเข้ม 2px ยาวเกือบเต็มจอ */}
       <ul className="px-5 sm:px-8 lg:px-10">
         {list.map((p) => (
           <li key={p.key} className="border-b-2 border-navy last:border-b-0">
@@ -101,8 +99,6 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
                     </div>
                   ) : null}
                 </dl>
-                {p.detail ? <p className="mt-[15px]">{p.detail}</p> : null}
-                {p.desc ? <p className="mt-[15px]">{p.desc}</p> : null}
               </div>
             </div>
           </li>
