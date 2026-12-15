@@ -7,7 +7,8 @@ import { Send, X } from "lucide-react";
 import { pageHref } from "@/data/site";
 
 /**
- * แชตบอตมุมขวาล่าง — ตอบคำถามที่พบบ่อยจากข้อมูลบนเว็บ (ไม่ใช้ AI / ไม่ต้องมีเซิร์ฟเวอร์)
+ * แชตบอตมุมขวาล่าง — พิมพ์ถาม = ให้ AI ตอบจากข้อมูลบริษัท (/api/chat) / ปุ่มคำถามด่วน = ตอบจาก FAQ ทันที
+ * ถ้ายังไม่ได้ตั้งค่าคีย์ AI ใน Vercel จะตอบจาก FAQ แทนทั้งหมด
  * - กดปุ่มคำถามด่วน หรือพิมพ์ถาม (รองรับคำค้นทั้งอังกฤษและไทย)
  * - ถ้าไม่เข้าใจคำถาม จะแนะนำให้ติดต่อบริษัทโดยตรง
  * - มีมาสคอต MAG (public/images/mascot/) ที่ปุ่ม หัวแชต และคำทักทายที่เด้งขึ้นมาตอนเข้าเว็บ
@@ -219,7 +220,31 @@ const TOPICS: Topic[] = [
 
 const QUICK = ["services", "projects", "quote", "contact", "hours", "location"];
 
-type Msg = { from: "bot" | "user"; body: ReactNode };
+/** text = ข้อความล้วนที่ส่งไปเป็นประวัติแชตให้ AI */
+type Msg = { from: "bot" | "user"; body: ReactNode; text: string };
+
+const WELCOME = "Hi there! Welcome to MAG CONSULTANT. I'm here to help — ask me about our services, projects, or how to get in touch.";
+
+/** แปลงคำตอบจาก AI (ข้อความล้วน) เป็นลิงก์ที่กดได้: URL / อีเมล / เบอร์โทร */
+function Linkify({ text }: { text: string }) {
+  const re = /(https?:\/\/[^\s)]+[^\s).,!?]|[\w.+-]+@[\w-]+\.[\w.]+[\w]|\+66[\d\s-]{8,13}\d)/g;
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(re)) {
+    const v = m[0];
+    const i = m.index ?? 0;
+    if (i > last) out.push(text.slice(last, i));
+    const href = v.startsWith("http") ? v : v.includes("@") ? `mailto:${v}` : `tel:${v.replace(/[\s-]/g, "")}`;
+    out.push(
+      <a key={i} href={href} target={v.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="break-all text-brand underline underline-offset-2">
+        {v.replace(/^https?:\/\/(www\.)?/, "")}
+      </a>,
+    );
+    last = i + v.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <span className="whitespace-pre-line">{out}</span>;
+}
 
 function match(text: string) {
   const q = text.toLowerCase();
@@ -236,16 +261,8 @@ export default function ChatBot(info: Info) {
   const [open, setOpen] = useState(false);
   const [greet, setGreet] = useState(false);
   const [input, setInput] = useState("");
-  const [msgs, setMsgs] = useState<Msg[]>([
-    {
-      from: "bot",
-      body: (
-        <>
-          Hi there! Welcome to MAG CONSULTANT. I&rsquo;m here to help — ask me about our services, projects, or how to get in touch.
-        </>
-      ),
-    },
-  ]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", body: WELCOME, text: WELCOME }]);
+  const [busy, setBusy] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -272,7 +289,7 @@ export default function ChatBot(info: Info) {
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, open]);
+  }, [msgs, open, busy]);
 
   useEffect(() => {
     if (!open) return;
@@ -283,27 +300,61 @@ export default function ChatBot(info: Info) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const reply = (userText: string, topic?: Topic) => {
+  // คำตอบสำรองจาก FAQ (ใช้เมื่อกดปุ่มคำถามด่วน หรือ AI ไม่พร้อมใช้งาน)
+  const faqAnswer = (userText: string, topic?: Topic): Msg => {
     const tp = topic ?? match(userText);
-    const answer: ReactNode = tp ? (
-      tp.answer(info)
-    ) : (
-      <>
-        Sorry, I&rsquo;m not sure about that. Our team will be happy to help — call{" "}
-        <a href={info.phoneHref} className="text-brand underline underline-offset-2">{info.phone}</a>, e-mail{" "}
-        <a href={`mailto:${info.email}`} className="text-brand underline underline-offset-2">{info.email}</a> or use{" "}
-        <A href={pageHref(info.locale, "contact")}>Contact Us</A>.
-      </>
-    );
-    setMsgs((m) => [...m, { from: "user", body: userText }, { from: "bot", body: answer }]);
+    if (tp) return { from: "bot", body: tp.answer(info), text: `(Shared information about: ${tp.label})` };
+    return {
+      from: "bot",
+      text: "Sorry, I'm not sure about that. Please contact our team by phone, e-mail or the Contact Us page.",
+      body: (
+        <>
+          Sorry, I&rsquo;m not sure about that. Our team will be happy to help — call{" "}
+          <a href={info.phoneHref} className="text-brand underline underline-offset-2">{info.phone}</a>, e-mail{" "}
+          <a href={`mailto:${info.email}`} className="text-brand underline underline-offset-2">{info.email}</a> or use{" "}
+          <A href={pageHref(info.locale, "contact")}>Contact Us</A>.
+        </>
+      ),
+    };
+  };
+
+  // ปุ่มคำถามด่วน → ตอบทันทีจาก FAQ
+  const quick = (tp: Topic) => setMsgs((m) => [...m, { from: "user", body: tp.label, text: tp.label }, faqAnswer(tp.label, tp)]);
+
+  // พิมพ์ถาม → ถาม AI (ถ้ายังไม่ตั้งค่า AI หรือ AI ล่ม จะตอบจาก FAQ แทน)
+  const ask = async (userText: string) => {
+    const userMsg: Msg = { from: "user", body: userText, text: userText };
+    const history = [...msgs, userMsg];
+    setMsgs(history);
+    setBusy(true);
+    let bot: Msg;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          messages: history.slice(1).map((m) => ({ role: m.from === "user" ? "user" : "assistant", content: m.text })),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok && typeof data.reply === "string") bot = { from: "bot", body: <Linkify text={data.reply} />, text: data.reply };
+      else if (data.error === "rate_limited")
+        bot = { from: "bot", body: "You're sending messages very quickly — please wait a moment and try again.", text: "Rate limited." };
+      else bot = faqAnswer(userText);
+    } catch {
+      bot = faqAnswer(userText);
+    }
+    setMsgs((m) => [...m, bot]);
+    setBusy(false);
   };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const v = input.trim();
     if (!v) return;
+    if (busy) return;
     setInput("");
-    reply(v);
+    void ask(v);
   };
 
   return (
@@ -340,6 +391,16 @@ export default function ChatBot(info: Info) {
                 </div>
               </div>
             ))}
+            {busy ? (
+              <div className="flex items-end gap-2" aria-label="Assistant is typing">
+                <Avatar size={28} />
+                <div className="flex gap-1 bg-white px-3 py-3 ring-1 ring-navy/10">
+                  {[0, 1, 2].map((d) => (
+                    <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-brand/70" style={{ animationDelay: `${d * 150}ms` }} />
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <div className="flex flex-wrap gap-2 pt-1">
               {QUICK.map((id) => {
                 const tp = TOPICS.find((x) => x.id === id)!;
@@ -347,8 +408,9 @@ export default function ChatBot(info: Info) {
                   <button
                     key={id}
                     type="button"
-                    onClick={() => reply(tp.label, tp)}
-                    className="border border-brand/40 bg-white px-3 py-1 text-[13px] font-light text-brand hover:bg-brand hover:text-white"
+                    onClick={() => quick(tp)}
+                    disabled={busy}
+                    className="border border-brand/40 bg-white px-3 py-1 text-[13px] font-light text-brand hover:bg-brand hover:text-white disabled:opacity-50"
                   >
                     {tp.label}
                   </button>

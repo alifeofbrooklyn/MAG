@@ -1,10 +1,6 @@
-==== Tue 12/15/2026 11:34:10.75 ==== 
+==== Tue 12/15/2026 11:53:32.60 ==== 
+ M .env.example
  M push-log.txt
- M src/app/globals.css
  M src/components/motion/ChatBot.tsx
- M src/components/motion/FloatingActions.tsx
-?? public/images/mascot/back.webp
-?? public/images/mascot/front.webp
-?? public/images/mascot/q1.webp
-?? public/images/mascot/q3.webp
-?? public/images/mascot/side.webp
+?? src/app/api/chat/
+?? src/lib/chatKnowledge.ts
