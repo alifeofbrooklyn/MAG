@@ -1,6 +1,2 @@
-==== Tue 12/15/2026 11:53:32.60 ==== 
- M .env.example
+==== Tue 12/15/2026 11:54:56.80 ==== 
  M push-log.txt
- M src/components/motion/ChatBot.tsx
-?? src/app/api/chat/
-?? src/lib/chatKnowledge.ts
