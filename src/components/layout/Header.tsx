@@ -91,7 +91,7 @@ export default function Header({ t, locale }: { t: Dictionary; locale: Locale; h
                     href={pageHref(locale, l.id)}
                     aria-current={isActive ? "page" : undefined}
                     className={`flex h-full items-end px-[15px] pb-[14px] text-[14px] leading-[1.2] transition-colors ${
-                      isActive ? "bg-white/10 font-bold text-black" : "font-normal text-black hover:bg-white/10"
+                      isActive ? "bg-white/10 font-bold text-white" : "font-light text-white/90 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {l.label}
