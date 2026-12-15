@@ -141,10 +141,10 @@ const TOPICS: Topic[] = [
   {
     id: "projects",
     label: "Our projects",
-    keywords: ["project", "experience", "portfolio", "hotel", "resort", "residential", "retail", "work", "ผลงาน", "โครงการ", "โรงแรม", "รีสอร์ท", "บ้าน", "ที่พักอาศัย", "อาคาร"],
+    keywords: ["project", "experience", "portfolio", "hotel", "resort", "residential", "retail", "factory", "warehouse", "work", "ผลงาน", "โครงการ", "โรงแรม", "รีสอร์ท", "บ้าน", "ที่พักอาศัย", "อาคาร"],
     answer: (i) => (
       <>
-        Our team has worked on more than 100 projects — hotels &amp; resorts, residential, mixed-use, and offices &amp; retail.
+        Our team has worked on more than 100 projects — hotels &amp; resorts, residential, mixed-use, offices &amp; retail, and factories &amp; warehouses.
         See highlights on <A href={pageHref(i.locale, "projects")}>Experience</A>.
       </>
     ),

@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Building, Building2, Home, Hotel, type LucideIcon } from "lucide-react";
+import { Building, Building2, Factory, Home, Hotel, type LucideIcon } from "lucide-react";
 import type { Dictionary, Locale } from "@/i18n";
-import { projects, type ProjectCategory } from "@/data/projects";
+import { PLACEHOLDER, projects, type ProjectCategory } from "@/data/projects";
 
 /**
  * Experience แบบ projectsasia.co.th
@@ -17,6 +17,7 @@ const ICONS: Partial<Record<ProjectCategory, LucideIcon>> = {
   residential: Home,
   mixedUse: Building2,
   commercial: Building,
+  industrial: Factory,
 };
 
 const SERVICE: Record<string, string> = { pm: "Project Management", cm: "Construction Management", qs: "Quantity Surveying" };
@@ -33,12 +34,14 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
   const list = projects
     .filter((p) => p.category === cat)
     .map((p) => ({
-      key: p.image,
+      key: p.name.en,
       image: p.image,
       name: p.name[locale],
       place: p.location?.[locale],
       info: p.services.map((s) => SERVICE[s]).join(" · "),
     }));
+
+  const banner = list.find((p) => p.image !== PLACEHOLDER)?.image;
 
   return (
     <div>
@@ -70,7 +73,8 @@ export default function Experience({ t, locale }: { t: Dictionary; locale: Local
       </nav>
 
       <div className="relative h-[220px] overflow-hidden bg-brand-dark sm:h-[260px]">
-        {list[0] ? <Image key={list[0].image} src={list[0].image} alt="" fill sizes="100vw" className="object-cover opacity-75" /> : null}
+        {/* แบนเนอร์หมวด = รูปของโครงการแรกที่มีรูปจริง */}
+        {banner ? <Image key={banner} src={banner} alt="" fill sizes="100vw" className="object-cover opacity-75" /> : null}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-transparent via-brand-dark/25 to-brand-dark/75" />
         <p className="absolute right-6 top-1/2 max-w-[14ch] -translate-y-1/2 pa-title text-right text-white sm:right-12">{label(cat)}</p>
       </div>

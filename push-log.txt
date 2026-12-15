@@ -1,3 +1,6 @@
-==== Tue 12/15/2026 13:24:17.23 ==== 
+==== Tue 12/15/2026 13:31:51.48 ==== 
  M push-log.txt
- M src/app/api/chat/route.ts
+ M src/components/motion/ChatBot.tsx
+ M src/components/pa/Experience.tsx
+ M src/data/projects.ts
+?? public/images/projects/placeholder.webp

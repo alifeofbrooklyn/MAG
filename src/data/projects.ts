@@ -4,7 +4,8 @@
  *
  * - รูปการ์ดอยู่ที่ public/images/projects/  รูปแกลเลอรีอยู่ที่ public/images/gallery/
  * - location / detail / description / credits / gallery / note ใส่หรือไม่ใส่ก็ได้
- * - ลำดับในรายการ = ลำดับที่แสดงบนเว็บ (6 รายการแรกแสดงก่อนกด "ดูผลงานทั้งหมด")
+ * - ลำดับในรายการ = ลำดับที่แสดงบนเว็บ (จัดตามไฟล์ รายชื่อโครงการสำหรับใส่ใน website.xlsx)
+ * - โครงการที่ยังไม่มีรูปใช้ PLACEHOLDER / ยังไม่มีข้อมูลบริการ services: [] (ไม่แสดงบรรทัด Services)
  */
 
 export type ProjectCategory =
@@ -42,6 +43,8 @@ export type Project = {
 };
 
 const img = (file: string) => `/images/projects/${file}`;
+/** รูปชั่วคราวสำหรับโครงการที่ยังไม่มีรูป — เปลี่ยนเป็นรูปจริงได้ที่ image ของแต่ละโครงการ */
+export const PLACEHOLDER = "/images/projects/placeholder.webp";
 const gal = (prefix: string, n: number) =>
   Array.from({ length: n }, (_, i) => `/images/gallery/${prefix}-${String(i + 1).padStart(2, "0")}.webp`);
 const t = (th: string, en: string): Text => ({ th, en });
@@ -59,6 +62,15 @@ const L = {
 };
 
 export const projects: Project[] = [
+  // ===== Hotels & Resorts =====
+  {
+    category: "hotel",
+    image: img("mag-kene.webp"),
+    name: t("Kene Hotel Bangkok", "Kene Hotel Bangkok"),
+    location: t("กรุงเทพฯ", "Bangkok"),
+    note: t("ข้อมูลจากเพจ Facebook: อัปเดตงานรื้อถอน (Demolition Stage) กันยายน 2561", "From our Facebook page: demolition stage update, September 2018"),
+    services: ALL,
+  },
   {
     category: "hotel",
     image: img("mag-ratchawong.webp"),
@@ -74,6 +86,56 @@ export const projects: Project[] = [
       { label: L.consultant, value: "MAG CONSULTANT CO., LTD." },
     ],
     gallery: gal("ratchawong", 4).filter((g) => !g.endsWith("-02.webp")), // รูป 02 = รูปหน้าการ์ดแล้ว
+    services: ALL,
+  },
+  {
+    category: "hotel",
+    image: img("mag-vista-naklua.webp"),
+    name: t("Vista Hotel (นาเกลือ)", "Vista Hotel (Naklua)"),
+    location: t("นาเกลือ จ.ชลบุรี", "Naklua, Chonburi"),
+    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน กันยายน 2563", "From our Facebook page: progress update, September 2020"),
+    services: ALL,
+  },
+  {
+    category: "hotel",
+    image: "/images/products/vista-sukhumvit.webp",
+    name: t("Vista Hotel (สุขุมวิท)", "Vista Hotel (Sukhumvit)"),
+    services: [],
+  },
+  {
+    category: "hotel",
+    image: img("mag-avani.webp"),
+    name: t("Avani Samui (Chaweng Beach Club)", "Avani Samui (Chaweng Beach Club)"),
+    location: t("หาดเฉวง เกาะสมุย", "Chaweng Beach, Koh Samui"),
+    note: t("ข้อมูลจากเพจ Facebook: งานพื้นที่ส่วนกลาง เฟส 1 (Phase 1 Public Area)", "From our Facebook page: Phase 1 — public area"),
+    services: ALL,
+  },
+  {
+    category: "hotel",
+    image: PLACEHOLDER,
+    name: t("Four Seasons Hotel Bangkok", "Four Seasons Hotel Bangkok"),
+    services: [],
+  },
+  {
+    category: "hotel",
+    image: PLACEHOLDER,
+    name: t("Five Fifteen Hotel", "Five Fifteen Hotel"),
+    services: [],
+  },
+  // ===== Residential =====
+  {
+    category: "residential",
+    image: img("mag-philo.webp"),
+    name: t("PHILO Ladprao 18", "PHILO Ladprao 18"),
+    location: t("ลาดพร้าว 18 กรุงเทพฯ", "Ladprao 18, Bangkok"),
+    services: ALL,
+  },
+  {
+    category: "residential",
+    image: img("mag-plume.webp"),
+    name: t("Plume Townhome", "Plume Townhome"),
+    location: t("วัชรพล กรุงเทพฯ", "Watcharapol, Bangkok"),
+    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน มีนาคม – มิถุนายน 2562", "From our Facebook page: progress updates, March – June 2019"),
     services: ALL,
   },
   {
@@ -96,6 +158,49 @@ export const projects: Project[] = [
     services: ALL,
   },
   {
+    category: "residential",
+    image: img("mag-suradet.webp"),
+    name: t("K.Suradet House", "K.Suradet House"),
+    location: t("ถนนสาทร กรุงเทพฯ", "Sathorn Road, Bangkok"),
+    services: ALL,
+  },
+  {
+    category: "residential",
+    image: PLACEHOLDER,
+    name: t("Supanburi House", "Supanburi House"),
+    services: [],
+  },
+  {
+    category: "residential",
+    image: "/images/products/hero-lanecove.webp",
+    name: t("Lanecove", "Lanecove"),
+    services: [],
+  },
+  {
+    category: "residential",
+    image: img("mag-yannawa.webp"),
+    name: t("บ้านยานนาวา", "Yannawa Residence"),
+    location: t("ยานนาวา กรุงเทพฯ", "Yannawa, Bangkok"),
+    detail: t("อาคารพักอาศัยสไตล์นีโอคลาสสิก", "Neoclassical-style residential building"),
+    description: t(
+      "อาคารพักอาศัยสไตล์นีโอคลาสสิกที่โดดเด่นด้วยความสมมาตรอันสง่างาม สัดส่วนที่ลงตัว และโทนสีอบอุ่นที่กลมกลืนกับธรรมชาติรอบข้าง การออกแบบเน้นความโปร่ง โล่ง รับแสงธรรมชาติ สะท้อนเสน่ห์แบบยุโรปคลาสสิก ผสานฟังก์ชันการใช้งานที่ทันสมัยสำหรับการอยู่อาศัยในเมือง MAG CONSULTANT มีบทบาทสำคัญในการบริหารและควบคุมงานก่อสร้าง เพื่อให้โครงการดำเนินไปอย่างมีคุณภาพ แม่นยำ และสำเร็จตามเป้าหมาย",
+      "A neoclassical-style residential building distinguished by elegant symmetry, well-balanced proportions and warm tones that harmonise with the surrounding nature. The design emphasises openness and natural light, reflecting classic European charm while integrating modern functionality for urban living. MAG CONSULTANT plays a key role in project management and construction supervision, ensuring quality, precision and successful delivery.",
+    ),
+    credits: [
+      { label: L.designer, value: "Death by Arch Co., Ltd." },
+      { label: L.consultant, value: "MAG CONSULTANT CO., LTD." },
+    ],
+    gallery: gal("yannawa", 3).filter((g) => !g.endsWith("-02.webp")), // รูป 02 = รูปหน้าการ์ดแล้ว
+    services: ["pm", "cm"],
+  },
+  // ===== Mixed-use Buildings =====
+  {
+    category: "mixedUse",
+    image: PLACEHOLDER,
+    name: t("Thaachang Wangluang", "Thaachang Wangluang"),
+    services: [],
+  },
+  {
     category: "mixedUse",
     image: img("mag-baan100.webp"),
     name: t("บ้าน 100 – ราชกรีฑาสโมสร (RBSC)", "Baan 100 – Royal Bangkok Sports Club"),
@@ -116,45 +221,12 @@ export const projects: Project[] = [
     gallery: gal("baan100", 7), // รูป 08 = รูปหน้าการ์ดแล้ว
     services: ALL,
   },
+  // ===== Offices & Retails =====
   {
-    category: "residential",
-    image: img("mag-yannawa.webp"),
-    name: t("บ้านยานนาวา", "Yannawa Residence"),
-    location: t("ยานนาวา กรุงเทพฯ", "Yannawa, Bangkok"),
-    detail: t("อาคารพักอาศัยสไตล์นีโอคลาสสิก", "Neoclassical-style residential building"),
-    description: t(
-      "อาคารพักอาศัยสไตล์นีโอคลาสสิกที่โดดเด่นด้วยความสมมาตรอันสง่างาม สัดส่วนที่ลงตัว และโทนสีอบอุ่นที่กลมกลืนกับธรรมชาติรอบข้าง การออกแบบเน้นความโปร่ง โล่ง รับแสงธรรมชาติ สะท้อนเสน่ห์แบบยุโรปคลาสสิก ผสานฟังก์ชันการใช้งานที่ทันสมัยสำหรับการอยู่อาศัยในเมือง MAG CONSULTANT มีบทบาทสำคัญในการบริหารและควบคุมงานก่อสร้าง เพื่อให้โครงการดำเนินไปอย่างมีคุณภาพ แม่นยำ และสำเร็จตามเป้าหมาย",
-      "A neoclassical-style residential building distinguished by elegant symmetry, well-balanced proportions and warm tones that harmonise with the surrounding nature. The design emphasises openness and natural light, reflecting classic European charm while integrating modern functionality for urban living. MAG CONSULTANT plays a key role in project management and construction supervision, ensuring quality, precision and successful delivery.",
-    ),
-    credits: [
-      { label: L.designer, value: "Death by Arch Co., Ltd." },
-      { label: L.consultant, value: "MAG CONSULTANT CO., LTD." },
-    ],
-    gallery: gal("yannawa", 3).filter((g) => !g.endsWith("-02.webp")), // รูป 02 = รูปหน้าการ์ดแล้ว
-    services: ["pm", "cm"],
-  },
-  {
-    category: "hotel",
-    image: img("mag-avani.webp"),
-    name: t("Avani Samui (Chaweng Beach Club)", "Avani Samui (Chaweng Beach Club)"),
-    location: t("หาดเฉวง เกาะสมุย", "Chaweng Beach, Koh Samui"),
-    note: t("ข้อมูลจากเพจ Facebook: งานพื้นที่ส่วนกลาง เฟส 1 (Phase 1 Public Area)", "From our Facebook page: Phase 1 — public area"),
-    services: ALL,
-  },
-  {
-    category: "hotel",
-    image: img("mag-kene.webp"),
-    name: t("Kene Hotel Bangkok", "Kene Hotel Bangkok"),
-    location: t("กรุงเทพฯ", "Bangkok"),
-    note: t("ข้อมูลจากเพจ Facebook: อัปเดตงานรื้อถอน (Demolition Stage) กันยายน 2561", "From our Facebook page: demolition stage update, September 2018"),
-    services: ALL,
-  },
-  {
-    category: "hotel",
-    image: img("mag-vista-naklua.webp"),
-    name: t("Vista Hotel (นาเกลือ)", "Vista Hotel (Naklua)"),
-    location: t("นาเกลือ จ.ชลบุรี", "Naklua, Chonburi"),
-    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน กันยายน 2563", "From our Facebook page: progress update, September 2020"),
+    category: "commercial",
+    image: "/images/products/volvo.webp",
+    name: t("Volvo Showroom", "Volvo Showroom"),
+    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม – ตุลาคม 2561", "From our Facebook page: progress updates, August – October 2018"),
     services: ALL,
   },
   {
@@ -171,64 +243,64 @@ export const projects: Project[] = [
   },
   {
     category: "commercial",
-    image: "/images/products/volvo.webp",
-    name: t("Volvo Showroom", "Volvo Showroom"),
-    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม – ตุลาคม 2561", "From our Facebook page: progress updates, August – October 2018"),
-    services: ALL,
-  },
-  {
-    category: "commercial",
     image: "/images/products/vadini.webp",
     name: t("VADINI Showroom", "VADINI Showroom"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม 2561 – กุมภาพันธ์ 2562", "From our Facebook page: progress updates, August 2018 – February 2019"),
     services: ALL,
   },
   {
-    category: "residential",
-    image: img("mag-suradet.webp"),
-    name: t("K.Suradet House", "K.Suradet House"),
-    location: t("ถนนสาทร กรุงเทพฯ", "Sathorn Road, Bangkok"),
-    services: ALL,
-  },
-  {
-    category: "residential",
-    image: img("mag-plume.webp"),
-    name: t("Plume Townhome", "Plume Townhome"),
-    location: t("วัชรพล กรุงเทพฯ", "Watcharapol, Bangkok"),
-    note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน มีนาคม – มิถุนายน 2562", "From our Facebook page: progress updates, March – June 2019"),
-    services: ALL,
-  },
-  {
-    category: "residential",
-    image: img("mag-setthasiri.webp"),
-    name: t("Setthasiri Pattanakarn", "Setthasiri Pattanakarn"),
-    location: t("พัฒนาการ กรุงเทพฯ", "Pattanakarn, Bangkok"),
-    services: ALL,
-  },
-  {
-    category: "residential",
-    image: img("mag-philo.webp"),
-    name: t("PHILO Ladprao 18", "PHILO Ladprao 18"),
-    location: t("ลาดพร้าว 18 กรุงเทพฯ", "Ladprao 18, Bangkok"),
-    services: ALL,
-  },
-  // ===== ย้ายมาจากหมวด Featured Products เดิม (ยังไม่มีข้อมูลสถานที่/บริการ — ใส่เพิ่มได้) =====
-  {
-    category: "hotel",
-    image: "/images/products/vista-sukhumvit.webp",
-    name: t("Vista Hotel (สุขุมวิท)", "Vista Hotel (Sukhumvit)"),
+    category: "commercial",
+    image: PLACEHOLDER,
+    name: t("Pizza Company", "Pizza Company"),
     services: [],
   },
   {
-    category: "hotel",
-    image: "/images/products/lubd-siem-reap.webp",
-    name: t("LUB-D Siem Reap", "LUB-D Siem Reap"),
+    category: "commercial",
+    image: PLACEHOLDER,
+    name: t("Swensen's", "Swensen's"),
+    services: [],
+  },
+  {
+    category: "commercial",
+    image: PLACEHOLDER,
+    name: t("Sizzler", "Sizzler"),
+    services: [],
+  },
+  {
+    category: "commercial",
+    image: PLACEHOLDER,
+    name: t("Burger King", "Burger King"),
+    services: [],
+  },
+  {
+    category: "commercial",
+    image: PLACEHOLDER,
+    name: t("Bangkurud Municipality", "Bangkurud Municipality"),
     services: [],
   },
   {
     category: "commercial",
     image: "/images/products/dplus-office.webp",
     name: t("Dplus Office", "Dplus Office"),
+    services: [],
+  },
+  // ===== Factories and Warehouses =====
+  {
+    category: "industrial",
+    image: "/images/products/dplus-factory.webp",
+    name: t("Dplus Factory", "Dplus Factory"),
+    services: [],
+  },
+  {
+    category: "industrial",
+    image: PLACEHOLDER,
+    name: t("PS Factory", "PS Factory"),
+    services: [],
+  },
+  {
+    category: "industrial",
+    image: PLACEHOLDER,
+    name: t("Nao Factory", "Nao Factory"),
     services: [],
   },
 ];
