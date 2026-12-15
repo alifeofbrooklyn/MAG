@@ -40,32 +40,43 @@ const GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-fl
 
 async function askGemini(key: string, msgs: Msg[]) {
   const models = process.env.CHAT_MODEL ? [process.env.CHAT_MODEL, ...GEMINI_MODELS] : GEMINI_MODELS;
-  let lastErr = "gemini:unknown";
+  const tried: string[] = [];
+  const start = Date.now();
   for (const model of models) {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM }] },
-        contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
-        generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
-      }),
-    });
+    // ใช้เวลารวมไม่เกิน ~35 วิ (กันหน้าเว็บรอนานเกินไป / Vercel ตัดการทำงาน)
+    const left = 35_000 - (Date.now() - start);
+    if (left < 4_000) break;
+    let res: Response;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYSTEM }] },
+          contents: msgs.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 600, temperature: 0.3 },
+        }),
+        signal: AbortSignal.timeout(Math.min(15_000, left)),
+      });
+    } catch {
+      tried.push(`${model}:timeout`);
+      continue;
+    }
     if (res.ok) {
       const data = await res.json();
       const text: string = (data?.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
       if (text) return text;
-      lastErr = `gemini:${model}:empty:${data?.candidates?.[0]?.finishReason ?? data?.promptFeedback?.blockReason ?? "?"}`;
+      tried.push(`${model}:empty:${data?.candidates?.[0]?.finishReason ?? data?.promptFeedback?.blockReason ?? "?"}`);
       continue;
     }
     const body = (await res.text()).slice(0, 300);
     console.error(`[chat] gemini ${model} ${res.status}: ${body}`);
-    lastErr = `gemini:${model}:${res.status}`;
+    tried.push(`${model}:${res.status}`);
     // 400/401/403 = คีย์ผิดหรือไม่มีสิทธิ์ → ลองรุ่นอื่นก็ไม่ช่วย
     // 404 รุ่นไม่มีแล้ว / 429 โควตารุ่นนี้เต็ม / 500, 503 เซิร์ฟเวอร์ Google ไม่ว่าง → ลองรุ่นถัดไป
     if ([400, 401, 403].includes(res.status)) break;
   }
-  throw new AiError(lastErr);
+  throw new AiError(`gemini ${tried.join(", ") || "no-attempt"}`);
 }
 
 async function askClaude(key: string, msgs: Msg[]) {
@@ -74,6 +85,7 @@ async function askClaude(key: string, msgs: Msg[]) {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({ model, max_tokens: 500, temperature: 0.3, system: SYSTEM, messages: msgs }),
+    signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) {
     console.error(`[chat] claude ${model} ${res.status}: ${(await res.text()).slice(0, 300)}`);
