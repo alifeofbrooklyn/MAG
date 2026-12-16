@@ -116,6 +116,12 @@ export const projects: Project[] = [
     name: t("Five Fifteen Hotel", "Five Fifteen Hotel"),
     services: [],
   },
+  {
+    category: "hotel",
+    image: PLACEHOLDER,
+    name: t("18N", "18N"),
+    services: [],
+  },
   // ===== Residential =====
   {
     category: "residential",
@@ -238,7 +244,7 @@ export const projects: Project[] = [
   {
     category: "commercial",
     image: "/images/products/vadini.webp",
-    name: t("Valdini", "Valdini"),
+    name: t("Vadini", "Vadini"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม 2561 – กุมภาพันธ์ 2562", "From our Facebook page: progress updates, August 2018 – February 2019"),
     services: ALL,
   },
