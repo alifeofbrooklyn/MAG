@@ -65,7 +65,7 @@ export const projects: Project[] = [
   // ===== Hotels & Resorts =====
   {
     category: "hotel",
-    image: img("mag-kene.webp"),
+    image: img("ref-away-kene.webp"),
     name: t("Away Bangkok Riverside Kene", "Away Bangkok Riverside Kene"),
     location: t("กรุงเทพฯ", "Bangkok"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตงานรื้อถอน (Demolition Stage) กันยายน 2561", "From our Facebook page: demolition stage update, September 2018"),
@@ -73,7 +73,7 @@ export const projects: Project[] = [
   },
   {
     category: "hotel",
-    image: img("mag-ratchawong.webp"),
+    image: img("ref-ratchawong.webp"),
     name: t("Ratchawong Hotel", "Ratchawong Hotel"),
     location: t("ถนนทรงวาด กรุงเทพฯ", "Song Wat Road, Bangkok"),
     detail: t("โรงแรมริมแม่น้ำเจ้าพระยา ย่านทรงวาด-เยาวราช", "Riverside hotel in the Song Wat – Yaowarat district"),
@@ -90,7 +90,7 @@ export const projects: Project[] = [
   },
   {
     category: "hotel",
-    image: img("mag-vista-naklua.webp"),
+    image: img("ref-akara-pattaya.webp"),
     name: t("Akara Pattaya", "Akara Pattaya"),
     location: t("นาเกลือ จ.ชลบุรี", "Naklua, Chonburi"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน กันยายน 2563", "From our Facebook page: progress update, September 2020"),
@@ -98,7 +98,7 @@ export const projects: Project[] = [
   },
   {
     category: "hotel",
-    image: img("mag-avani.webp"),
+    image: img("ref-avani-samui.webp"),
     name: t("Avani Samui", "Avani Samui"),
     location: t("หาดเฉวง เกาะสมุย", "Chaweng Beach, Koh Samui"),
     note: t("ข้อมูลจากเพจ Facebook: งานพื้นที่ส่วนกลาง เฟส 1 (Phase 1 Public Area)", "From our Facebook page: Phase 1 — public area"),
@@ -106,13 +106,13 @@ export const projects: Project[] = [
   },
   {
     category: "hotel",
-    image: PLACEHOLDER,
+    image: img("ref-four-seasons-bangkok.webp"),
     name: t("Four Season Hotel (Bangkok)", "Four Season Hotel (Bangkok)"),
     services: [],
   },
   {
     category: "hotel",
-    image: PLACEHOLDER,
+    image: img("ref-five-fifteen.webp"),
     name: t("Five Fifteen Hotel", "Five Fifteen Hotel"),
     services: [],
   },
@@ -125,14 +125,14 @@ export const projects: Project[] = [
   // ===== Residential =====
   {
     category: "residential",
-    image: img("mag-philo.webp"),
+    image: img("ref-philo18.webp"),
     name: t("Philo18", "Philo18"),
     location: t("ลาดพร้าว 18 กรุงเทพฯ", "Ladprao 18, Bangkok"),
     services: ALL,
   },
   {
     category: "residential",
-    image: img("mag-plume.webp"),
+    image: img("ref-plume.webp"),
     name: t("Plume Watcharapol", "Plume Watcharapol"),
     location: t("วัชรพล กรุงเทพฯ", "Watcharapol, Bangkok"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน มีนาคม – มิถุนายน 2562", "From our Facebook page: progress updates, March – June 2019"),
@@ -140,7 +140,7 @@ export const projects: Project[] = [
   },
   {
     category: "residential",
-    image: img("mag-oblique.webp"),
+    image: img("ref-oblique.webp"),
     name: t("Oblique Apartment", "Oblique Apartment"),
     location: t("ต.บางม่วง อ.บางใหญ่ จ.นนทบุรี", "Bang Muang, Bang Yai, Nonthaburi"),
     detail: t("โรงแรม สูง 7 ชั้น จำนวน 78 ห้อง", "7-storey hotel, 78 rooms"),
@@ -159,7 +159,7 @@ export const projects: Project[] = [
   },
   {
     category: "residential",
-    image: img("mag-suradet.webp"),
+    image: img("ref-sathorn-house.webp"),
     name: t("Sathorn House", "Sathorn House"),
     location: t("ถนนสาทร กรุงเทพฯ", "Sathorn Road, Bangkok"),
     services: ALL,
@@ -167,18 +167,18 @@ export const projects: Project[] = [
   {
     category: "residential",
     image: PLACEHOLDER,
-    name: t("Supanburi House", "Supanburi House"),
+    name: t("Suphanburi House", "Suphanburi House"),
     services: [],
   },
   {
     category: "residential",
-    image: "/images/products/hero-lanecove.webp",
+    image: img("ref-lanecove.webp"),
     name: t("Lanecove", "Lanecove"),
     services: [],
   },
   {
     category: "residential",
-    image: img("mag-yannawa.webp"),
+    image: PLACEHOLDER,
     name: t("Yannawa House", "Yannawa House"),
     location: t("ยานนาวา กรุงเทพฯ", "Yannawa, Bangkok"),
     detail: t("อาคารพักอาศัยสไตล์นีโอคลาสสิก", "Neoclassical-style residential building"),
@@ -196,13 +196,13 @@ export const projects: Project[] = [
   // ===== Mixed-use Buildings =====
   {
     category: "mixedUse",
-    image: PLACEHOLDER,
+    image: img("ref-thaachang-wangluang.webp"),
     name: t("Thaachang Wangluang", "Thaachang Wangluang"),
     services: [],
   },
   {
     category: "mixedUse",
-    image: img("mag-baan100.webp"),
+    image: img("ref-rbsc.webp"),
     name: t("The Royal Bangkok Sports Club", "The Royal Bangkok Sports Club"),
     location: t("เลขที่ 1 ถ.อังรีดูนังต์ แขวงปทุมวัน เขตปทุมวัน กรุงเทพฯ 10330", "1 Henri Dunant Road, Pathum Wan, Bangkok 10330"),
     detail: t("ปรับปรุงอาคารประวัติศาสตร์และก่อสร้างอาคารใหม่ — ร้านอาหาร คาเฟ่ บาร์ และสปา", "Historic renovation and new building — fine dining, café, bar and spa"),
@@ -231,7 +231,7 @@ export const projects: Project[] = [
   },
   {
     category: "commercial",
-    image: "/images/products/harn.webp",
+    image: img("ref-harn.webp"),
     name: t("Harn Office Building", "Harn Office Building"),
     detail: t("อาคารสำนักงาน (DGNB)", "Office building (DGNB)"),
     note: t(
@@ -243,7 +243,7 @@ export const projects: Project[] = [
   },
   {
     category: "commercial",
-    image: "/images/products/vadini.webp",
+    image: img("ref-vadini.webp"),
     name: t("Vadini", "Vadini"),
     note: t("ข้อมูลจากเพจ Facebook: อัปเดตความคืบหน้างาน สิงหาคม 2561 – กุมภาพันธ์ 2562", "From our Facebook page: progress updates, August 2018 – February 2019"),
     services: ALL,
@@ -274,20 +274,20 @@ export const projects: Project[] = [
   },
   {
     category: "commercial",
-    image: PLACEHOLDER,
+    image: img("ref-bangkurud-municipality.webp"),
     name: t("Bangkurud Municipality", "Bangkurud Municipality"),
     services: [],
   },
   {
     category: "commercial",
-    image: "/images/products/dplus-office.webp",
+    image: img("ref-dplus-office.webp"),
     name: t("Dplus office", "Dplus office"),
     services: [],
   },
   // ===== Factories and Warehouses =====
   {
     category: "industrial",
-    image: "/images/products/dplus-factory.webp",
+    image: img("ref-dplus-factory.webp"),
     name: t("Dplus Factory", "Dplus Factory"),
     services: [],
   },

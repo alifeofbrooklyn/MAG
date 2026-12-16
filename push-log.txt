@@ -1,3 +1,21 @@
-==== Wed 12/16/2026 18:32:02.62 ==== 
+==== Wed 12/16/2026 19:16:33.37 ==== 
  M push-log.txt
  M src/data/projects.ts
+?? public/images/projects/ref-akara-pattaya.webp
+?? public/images/projects/ref-avani-samui.webp
+?? public/images/projects/ref-away-kene.webp
+?? public/images/projects/ref-bangkurud-municipality.webp
+?? public/images/projects/ref-dplus-factory.webp
+?? public/images/projects/ref-dplus-office.webp
+?? public/images/projects/ref-five-fifteen.webp
+?? public/images/projects/ref-four-seasons-bangkok.webp
+?? public/images/projects/ref-harn.webp
+?? public/images/projects/ref-lanecove.webp
+?? public/images/projects/ref-oblique.webp
+?? public/images/projects/ref-philo18.webp
+?? public/images/projects/ref-plume.webp
+?? public/images/projects/ref-ratchawong.webp
+?? public/images/projects/ref-rbsc.webp
+?? public/images/projects/ref-sathorn-house.webp
+?? public/images/projects/ref-thaachang-wangluang.webp
+?? public/images/projects/ref-vadini.webp
